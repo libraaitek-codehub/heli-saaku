@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#051519">
+<title>Heli Saaku · Just say it</title>
+<meta name="description" content="Report a civic problem in Bengaluru by speaking, in Kannada, Hindi, Tamil or English.">
+<!-- A refresh (reload) of the report page goes back to the home page, so a
+     half-finished conversation is never left in a broken state. Not inside
+     the embedded widget, which has no home page of its own. -->
+<script>try{var n=performance.getEntriesByType('navigation')[0];if(n&&n.type==='reload'&&window.top===window.self&&new URLSearchParams(location.search).get('embed')!=='1')location.replace('/')}catch(e){}</script>
+<script>(function(){var q=new URLSearchParams(location.search),t=q.get('theme');try{t=t||localStorage.getItem('hs.theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');if(q.get('embed')==='1')document.documentElement.classList.add('embedded')})()</script>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Noto+Sans+Kannada:wght@500;600;700&family=Noto+Sans+Devanagari:wght@500;600;700&family=Noto+Sans+Tamil:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<main class="app" id="app">
+  <div class="org-bar" data-org-bar hidden></div>
+
+  <!-- 1. Welcome: language + consent -->
+  <section id="s-welcome" aria-labelledby="welcome-title">
+    <div class="top"><a class="pill home-link" href="/" data-i18n="home">Home</a><span class="spacer"></span><select class="lang-select" data-lang-select></select><button class="iconbtn sm theme-toggle" data-theme-toggle type="button" aria-label="Switch background"></button><button class="iconbtn sm embed-close" type="button" data-embed-close data-i18n-aria="ariaClose" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    <div class="hero" style="padding-top: 6px">
+      <span class="orb big" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg></span>
+      <h1 id="welcome-title" data-i18n="brand">Heli Saaku</h1>
+      <p class="muted" data-i18n="tagline">Just say it. Report a problem on your street by speaking. No forms.</p>
+      <span class="tag hidden" id="region-tag"></span>
+    </div>
+    <label class="lbl" for="phone" style="display: block; margin-top: 6px" data-i18n="phoneLabel">Mobile number for updates (optional)</label>
+    <input class="input" id="phone" inputmode="numeric" autocomplete="tel" data-i18n-ph="phonePh" placeholder="10-digit mobile number" maxlength="14">
+    <label class="consent hidden" id="consent-row"><input type="checkbox" id="consent"><span><span data-i18n="consentText">I agree to get updates on this number, and accept the</span> <a href="/terms" target="_blank" rel="noopener" data-i18n="termsLink">Terms and privacy notice</a></span></label>
+    <p class="notice hidden" id="consent-needed" role="alert" data-i18n="consentNeeded">Please tick the box to use your number, or clear the number to continue without it.</p>
+    <p class="faint" style="font-size: 13px; line-height: 1.5"><span data-i18n="privacy">We use your voice and number only for this complaint and its updates. Your number is never shown publicly. In danger, call 112 first.</span> <a href="/terms" target="_blank" rel="noopener" data-i18n="termsLink">Terms and privacy notice</a></p>
+    <button class="primary" id="start" style="width: 100%" data-i18n="start">Start speaking</button>
+    <div class="tools">
+      <button class="pill" id="go-track" data-i18n="myComplaints">My complaints</button>
+    </div>
+  </section>
+
+  <!-- 2. Talk -->
+  <section id="s-talk" class="hidden" aria-live="polite">
+    <div class="top">
+      <button class="iconbtn" id="talk-back" data-i18n-aria="ariaStartAgain" aria-label="Start again"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+      <div class="steps" id="steps" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="spacer"></div>
+      <button class="pill" id="handsfree" type="button" aria-pressed="true"><i class="hf-dot" aria-hidden="true"></i><span data-i18n="handsFree">Hands-free</span></button>
+      <button class="iconbtn sm theme-toggle" data-theme-toggle type="button" aria-label="Switch background"></button>
+      <button class="iconbtn sm" id="mute" data-i18n-aria="ariaMute" aria-label="Turn voice replies off" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></button>
+      <button class="iconbtn sm embed-close" type="button" data-embed-close data-i18n-aria="ariaClose" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div id="hazard" class="hazard hidden" role="alert">
+      <span style="flex: 1; font-weight: 700" data-i18n="dangerTalk">Danger. Stay away from it. This is marked URGENT.</span>
+      <a href="tel:112" data-i18n="call112">Call 112</a>
+    </div>
+    <div class="glass card" style="display: flex; gap: 12px; align-items: flex-start">
+      <p class="prompt" id="prompt" style="flex: 1"></p>
+      <button class="iconbtn sm" id="replay" data-i18n-aria="ariaReplay" aria-label="Hear the question again"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></button>
+    </div>
+    <div class="chat" id="chat"></div>
+    <div class="choices" id="choices"></div>
+    <div class="tools" id="extra"></div>
+    <div class="micstatus">
+      <span id="mic-label" data-i18n="tapSpeak">Tap and speak</span>
+      <span class="notice hidden" id="no-voice" data-i18n="noVoice">This browser can't listen. Type below, or use a test voice.</span>
+    </div>
+    <form class="typebar" id="typeform">
+      <label class="sr" for="typed" data-i18n="typeInstead">Type instead</label>
+      <input class="input" id="typed" data-i18n-ph="typePh" placeholder="Or type here…" autocomplete="off">
+      <button class="iconbtn mic talkmic" id="mic" type="button" data-i18n-aria="tapSpeak" aria-label="Tap and speak"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg></button>
+      <button class="secondary" type="submit" data-i18n="send">Send</button>
+    </form>
+    <div class="glass sim" id="sim">
+      <span class="lbl" data-i18n="testVoices">Test voices (simulated speech, for demos and testing)</span>
+      <div class="personas" id="personas"></div>
+    </div>
+    <input type="file" id="photo-input" accept="image/*" capture="environment" class="hidden">
+  </section>
+
+  <!-- 3. Review: the editable form -->
+  <section id="s-review" class="hidden">
+    <div class="top">
+      <button class="iconbtn" id="review-back" data-i18n-aria="ariaBack" aria-label="Back to the conversation"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+      <div style="display: flex; flex-direction: column; flex: 1">
+        <strong style="font-size: 19px" data-i18n="checkTitle">Check your complaint</strong>
+        <span class="muted" style="font-size: 13px" data-i18n="checkSub">Change anything by speaking or typing</span>
+      </div>
+      <span class="lbl" style="color: var(--accent-ink)" data-i18n="lastStep">Last step</span><button class="iconbtn sm embed-close" type="button" data-embed-close data-i18n-aria="ariaClose" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div id="r-hazard" class="hazard hidden" role="alert"><span style="flex: 1; font-weight: 700" data-i18n="dangerFiled">Danger: filed as URGENT. Stay away.</span><a href="tel:112" data-i18n="call112">Call 112</a></div>
+    <div id="r-dup" class="dup hidden"></div>
+    <div class="send">
+      <div class="row">
+        <span class="lbl" style="flex: 1; color: var(--accent-ink)" data-i18n="whatWeSend">What we will send</span>
+        <button class="iconbtn sm" id="hear" data-i18n-aria="ariaHear" aria-label="Hear it"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></button>
+        <button class="iconbtn sm" id="edit-desc" data-i18n-aria="ariaEditDesc" aria-label="Type your own description"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
+        <button class="iconbtn sm mic" id="speak-change" data-i18n-aria="ariaSayChange" aria-label="Say a change"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg></button>
+      </div>
+      <p class="local" id="r-local"></p>
+      <span class="faint hidden" style="font-size: 12px" id="r-en-label" data-i18n="cityCopy">Sent to the city in English:</span>
+      <p class="en" id="r-en" lang="en"></p>
+      <div class="words" id="r-words"></div>
+      <span class="faint" style="font-size: 12px" id="r-rule">Written only from what you said. Nothing added.</span>
+    </div>
+    <!-- One form, filled, in the citizen's language. "Edit" shows only the
+         fields they can change, each with a type and a speak button. (The
+         government portals' own forms are for the officer, not shown here.) -->
+    <div class="glass full" id="r-full">
+      <div class="formhead"><strong data-i18n="fullForms">Your complaint form</strong><span class="tag" id="r-full-count"></span><span class="spacer"></span><button class="pill" type="button" id="edit-form" aria-pressed="false" data-i18n="editForm">Edit</button></div>
+      <div id="r-view"><div id="r-form"></div></div>
+      <div id="r-fields" class="hidden"></div>
+    </div>
+    <div class="filebar">
+      <button class="orb mid" id="file-mic" data-i18n-aria="ariaFileMic" aria-label="Say a change, or say yes to file"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg></button>
+      <button class="primary" id="file" data-i18n="fileBtn">File complaint</button>
+    </div>
+    <span class="muted" style="text-align: center; font-size: 13px" data-i18n="orSayHaan">Or just say "haan, file it"</span>
+  </section>
+
+  <!-- 4. Filed -->
+  <section id="s-filed" class="hidden">
+    <div class="done">
+      <div class="tick" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+      <span class="lbl" data-i18n="yourNumber">Your complaint number</span>
+      <span class="bignum" id="f-id"></span>
+      <p class="muted" id="f-text" style="max-width: 420px; line-height: 1.5"></p>
+      <span class="status" id="f-status">Registered</span>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 8px">
+      <button class="primary" id="f-again" data-i18n="reportAnother">Report another problem</button>
+      <button class="secondary" id="f-track" data-i18n="myComplaints">My complaints</button>
+    </div>
+  </section>
+
+  <!-- 5. Track -->
+  <section id="s-track" class="hidden">
+    <div class="top">
+      <button class="iconbtn" id="track-back" data-i18n-aria="ariaBack" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+      <strong style="font-size: 19px; flex: 1" data-i18n="myComplaints">My complaints</strong><select class="lang-select" data-lang-select></select><button class="iconbtn sm theme-toggle" data-theme-toggle type="button" aria-label="Switch background"></button><button class="iconbtn sm embed-close" type="button" data-embed-close data-i18n-aria="ariaClose" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <form class="typebar" id="lookup">
+      <label class="sr" for="lookup-id" data-i18n="complaintNo">Complaint number</label>
+      <input class="input" id="lookup-id" data-i18n-ph="lookupPh" placeholder="Complaint number, e.g. HS-10431">
+      <button class="secondary" type="submit" data-i18n="find">Find</button>
+    </form>
+    <div class="list" id="track-list"></div>
+  </section>
+
+  <footer class="note" data-i18n="footer">Heli Saaku prototype · fills Bengaluru's Sahaaya complaint form · data: Sahaaya (ODbL)</footer>
+</main>
+<script type="module" src="/app.js"></script>
+<script src="/theme.js" defer></script>
+<script src="/org.js" defer></script>
+</body>
+</html>

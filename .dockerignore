@@ -1,0 +1,8 @@
+node_modules
+runtime
+.env
+design
+docs
+research
+test
+.git

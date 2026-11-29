@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Embed demo · Heli Saaku</title>
+<style>
+  /* A plain, made-up host website, to show the widget on someone else's page. */
+  body { margin: 0; font: 16px/1.6 Georgia, 'Times New Roman', serif; color: #222; background: #fbf8f2; }
+  header { background: #2d4a3e; color: #fff; padding: 18px 20px; }
+  header b { font-size: 20px; }
+  main { max-width: 760px; margin: 0 auto; padding: 20px; }
+  .note { font: 14px/1.5 system-ui, sans-serif; background: #fff3cd; border: 1px solid #e6cf7a; border-radius: 8px; padding: 10px 12px; }
+  pre { background: #1e1e1e; color: #e6e6e6; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; line-height: 1.5; }
+  #log { font: 14px/1.5 system-ui, sans-serif; background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 10px 12px; min-height: 44px; }
+  button.own { font: 600 15px system-ui, sans-serif; padding: 10px 14px; border-radius: 8px; border: 1px solid #2d4a3e; background: #fff; color: #2d4a3e; cursor: pointer; }
+</style>
+</head>
+<body>
+<header><img src="/demo-logo.svg" alt="" width="36" height="36" style="vertical-align: middle; margin-right: 8px"><b>Example Ward Community Page</b><br><span>A made-up website, to show Heli Saaku embedded on someone else's site</span></header>
+<main>
+  <p class="note">Demo only. This page stands in for any website: a ward office, a residents' association, a city portal. The orange button at the bottom right is Heli Saaku, added with one line of code.</p>
+  <h2>Ward news</h2>
+  <p>The monthly ward committee meeting is on Saturday at the community hall. Residents can raise local issues in person, or report them any time with the voice button.</p>
+  <p><button class="own" type="button" id="own-open">Our own "Report an issue" button</button> (calls <code>HeliSaaku.open()</code>)</p>
+
+  <h2>Add it to your website</h2>
+  <pre id="snippet"></pre>
+  <p>Your department's own name and logo: <code>data-org</code> and <code>data-logo</code>. They appear on the button and as a "Provided by" bar inside the chat. Use only a logo you are entitled to use; the widget ships no government emblem.</p>
+  <p>Where it runs decides which government forms it fills: <code>data-region="bengaluru"</code> (Sahaaya, Karnataka Praja Seva, CPGRAMS; the default), <code>data-region="digit" data-state="Punjab" data-city="Ludhiana"</code> (a city on eGov DIGIT, plus CPGRAMS), or <code>data-region="india" data-state="..."</code> (CPGRAMS only).</p>
+  <p>Options: <code>data-lang</code> (kn, hi, ta, en), <code>data-theme</code> (light, dark), <code>data-position</code> (left, right), <code>data-label</code>, <code>data-button="false"</code> to use only your own button.</p>
+
+  <h2>Events this page received</h2>
+  <div id="log">Nothing yet. File a complaint with the widget and the complaint number appears here (via <code>HeliSaaku.on('filed', …)</code>).</div>
+</main>
+<script src="/embed.js" data-lang="kn" data-position="right" data-label="Report a problem" data-org="Example Ward Office (demo)" data-logo="/demo-logo.svg" async></script>
+<script>
+  const src = `${location.origin}/embed.js`;
+  document.getElementById('snippet').textContent = `<script src="${src}"\n        data-lang="kn" data-theme="light" data-position="right"\n        data-label="Report a problem"\n        data-org="Your department name" data-logo="/your-logo.png" async><\/script>`;
+  const ready = () => {
+    if (!window.HeliSaaku) return setTimeout(ready, 100);
+    document.getElementById('own-open').onclick = () => HeliSaaku.open();
+    HeliSaaku.on('filed', (e) => {
+      document.getElementById('log').textContent = `Complaint ${e.id} filed${e.merged ? ' (added to an existing report)' : ''}${e.urgent ? ', URGENT' : ''}.`;
+    });
+  };
+  ready();
+</script>
+</body>
+</html>

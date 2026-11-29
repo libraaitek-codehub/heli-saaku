@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#051519">
+<meta name="robots" content="noindex">
+<title>Officer sign-in · Heli Saaku</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('hs.theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){document.documentElement.dataset.theme='dark'}</script>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Noto+Sans+Kannada:wght@500;600;700&family=Noto+Sans+Devanagari:wght@500;600&family=Noto+Sans+Tamil:wght@500;600&display=swap">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/officer.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <span class="orb tiny" aria-hidden="true"></span>
+    <span class="brand"><span class="kn">Heli Saaku</span> <span class="muted hide-sm" style="font-weight: 600">Officer dashboard</span></span>
+    <div class="org-bar" data-org-bar hidden></div>
+    <span class="spacer"></span>
+    <span class="tag hidden" id="live">LIVE</span>
+    <button class="iconbtn sm theme-toggle" data-theme-toggle type="button" aria-label="Switch background"></button>
+  </div>
+
+  <!-- Sign-in: shown until the officer signs in -->
+  <section class="glass signin hidden" id="signin" aria-labelledby="signin-h">
+    <h1 id="signin-h">Officer sign-in</h1>
+    <p class="muted">For ward officers and staff only. You see the complaints in your own ward.</p>
+    <form id="signin-form" autocomplete="on">
+      <label>Officer ID<input id="o-id" name="username" autocomplete="username" required maxlength="60" spellcheck="false" autocapitalize="none"></label>
+      <label>Password<input id="o-pw" name="password" type="password" autocomplete="current-password" required maxlength="200"></label>
+      <p class="notice hidden" id="signin-err" role="alert"></p>
+      <button class="primary" type="submit" id="signin-btn">Sign in</button>
+    </form>
+    <p class="faint small">Prototype: demo accounts (one per pilot ward, one for the zone, one supervisor) are listed in the README. Citizens report at <a href="/report">/report</a>.</p>
+  </section>
+
+  <!-- Dashboard: only after sign-in -->
+  <div class="hidden" id="dash">
+    <div class="who glass">
+      <div><span class="lbl" id="who-area">Ward</span><b id="who-name"></b><span class="muted small" id="who-role"></span></div>
+      <button class="pill" id="signout" type="button">Sign out</button>
+    </div>
+    <div class="stats">
+      <div class="glass stat"><span class="lbl">Urgent open</span><b id="st-urgent">0</b></div>
+      <div class="glass stat"><span class="lbl">Open complaints</span><b id="st-open">0</b></div>
+      <div class="glass stat"><span class="lbl">Reports merged</span><b id="st-merged">0</b></div>
+      <div class="glass stat"><span class="lbl">Resolved</span><b id="st-done">0</b></div>
+    </div>
+    <section class="glass mapbox" aria-label="Map of complaints">
+      <div id="map" role="application" aria-label="Map: tap a dot to open the complaint"></div>
+      <div class="maplegend"><span><i class="mk urgent"></i>Urgent</span><span><i class="mk open"></i>Open</span><span><i class="mk done"></i>Resolved</span><span class="faint" id="map-note"></span></div>
+    </section>
+    <div class="cols">
+      <section aria-label="Complaints">
+        <div class="filters" id="filters"></div>
+        <div id="list"></div>
+      </section>
+      <section class="glass detail" id="detail" aria-live="polite"><p class="muted">Choose a complaint.</p></section>
+    </div>
+  </div>
+</div>
+<script type="module" src="/officer.js"></script>
+<script src="/theme.js" defer></script>
+<script src="/org.js" defer></script>
+</body>
+</html>

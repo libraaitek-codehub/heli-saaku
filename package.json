@@ -1,0 +1,22 @@
+{
+  "name": "heli-saaku",
+  "version": "0.1.0",
+  "description": "Heli Saaku (Just say it): voice-first civic complaints for Bengaluru, in Kannada, Hindi, Tamil and English.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "https": "node server/index.js --https",
+    "test": "node --test test/*.test.js",
+    "officer:add": "node scripts/add-officer.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0",
+    "@google/genai": "^3.6.1"
+  }
+}

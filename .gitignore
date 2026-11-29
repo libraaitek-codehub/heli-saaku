@@ -1,0 +1,13 @@
+# Secrets and local state: never published
+.env
+runtime/
+node_modules/
+*.log
+.DS_Store
+.claude/
+
+# Kept locally, not part of the app (the deck is uploaded on the submission form)
+deck/
+design/
+research/
+docs/SUBMISSION_CHECKLIST.md

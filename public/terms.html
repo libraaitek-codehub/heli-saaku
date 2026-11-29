@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#051519">
+<title>Terms and privacy · Heli Saaku</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('hs.theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){document.documentElement.dataset.theme='dark'}</script>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="/styles.css">
+<style>
+  .doc { max-width: 760px; margin: 0 auto; padding: 18px 20px 40px; line-height: 1.65; }
+  .doc h1 { font-size: 28px; margin: 10px 0 4px; }
+  .doc h2 { font-size: 19px; margin: 26px 0 6px; }
+  .doc p, .doc li { color: var(--muted); }
+  .doc b { color: var(--ink); }
+  .draft { border-radius: 14px; padding: 12px 14px; background: var(--warm-tint); border: 1px solid var(--warm-border); color: var(--ink); font-weight: 600; }
+  .toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  td, th { text-align: left; padding: 8px 6px; border-top: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--ink); }
+</style>
+</head>
+<body>
+<main class="doc">
+  <div class="top"><a class="pill" href="/">Home</a><a class="pill" href="/report">Report a problem</a><span class="spacer"></span><button class="iconbtn sm theme-toggle" data-theme-toggle type="button" aria-label="Switch background"></button></div>
+
+  <h1>Terms of use and privacy notice</h1>
+  <p>Heli Saaku ("Just say it") · last updated 28 November 2026</p>
+  <p class="draft">Sample text for a prototype. Heli Saaku is a hackathon prototype, not yet a service run by a government body. These terms show what a real deployment would tell citizens. Before any real use, the deploying department must review and adopt them with its legal team, and fill in the bracketed details. This is not legal advice.</p>
+  <nav class="toc" aria-label="Sections">
+    <a class="pill" href="#summary">In short</a><a class="pill" href="#data">What we collect</a><a class="pill" href="#use">How it is used</a><a class="pill" href="#share">Who sees it</a><a class="pill" href="#keep">How long</a><a class="pill" href="#rights">Your rights</a><a class="pill" href="#terms">Terms of use</a><a class="pill" href="#contact">Contact</a>
+  </nav>
+
+  <h2 id="summary">In short</h2>
+  <ul>
+    <li><b>Your mobile number is optional.</b> You can report a problem without it. If you give it, it is used only to send you updates about your complaints.</li>
+    <li><b>Your number is never shown publicly</b>, and is masked (e.g. •••• •• 4417) on the officer's screen.</li>
+    <li><b>Your words are kept with the complaint</b> so the officer can see exactly what you said. Your voice recording is not stored.</li>
+    <li><b>In danger, call 112 first.</b> Heli Saaku is not an emergency service.</li>
+  </ul>
+
+  <h2 id="data">1. What we collect</h2>
+  <table>
+    <tr><th>Data</th><th>Why</th><th>Needed?</th></tr>
+    <tr><td>The words of your complaint (typed, or turned into text from your voice)</td><td>To understand the problem and fill the government complaint form</td><td>Yes</td></tr>
+    <tr><td>The place: landmark, street, ward; GPS only if you tap "Use my location" or pick the spot on the map</td><td>To send the complaint to the right ward office. To find the PIN code, only the place (never anything about you) is looked up on OpenStreetMap</td><td>Yes (the landmark you say)</td></tr>
+    <tr><td>A photo, if you add one</td><td>To help the officer see the problem</td><td>No</td></tr>
+    <tr><td>Mobile number</td><td>To send you status updates by SMS or in the app</td><td>No</td></tr>
+    <tr><td>Your name and gender; father's or husband's name; whether you are 60 or older, or an ex-serviceman; where you live (or "same area")</td><td>The state (Karnataka Praja Seva) and central (CPGRAMS) complaint forms require these, so the officer can file there without calling you back</td><td>Name, gender and father's or husband's name: yes, as on the state form (not for a danger report). The rest: no</td></tr>
+    <tr><td>Your chosen language and the time of your complaint</td><td>To reply in your language and keep the complaint history</td><td>Yes</td></tr>
+  </table>
+  <p>We do <b>not</b> ask for Aadhaar, bank or card numbers; please do not say them in your complaint. Your <b>name and other personal details</b> are asked at the start, by voice, because the state and central forms need them. Name, gender and father's or husband's name are required, as on the state form; the others can be skipped. Gender is only what you tell us. These details are shown only to the officer handling your complaint and are <b>never sent to an AI service</b>.</p>
+  <p><b>Voice:</b> your speech is turned into text by your phone's own speech service, or by a speech provider (for example Sarvam AI or Wispr Flow) when the deployment uses one. Heli Saaku does not store or log the audio.</p>
+
+  <h2 id="use">2. How it is used</h2>
+  <ul>
+    <li>To write out your complaint clearly, in English for the city and in your language for you, and to fill the government complaint forms (for example Sahaaya, Karnataka Praja Seva, CPGRAMS).</li>
+    <li>To send it to the ward officer, and to tell you when its status changes.</li>
+    <li>To join your report with others about the same problem nearby, so it gets attention faster.</li>
+    <li>To count complaints by ward and problem type (numbers only, without your number) to improve services.</li>
+  </ul>
+  <p>When an AI service is used to understand speech, only the words of the complaint are sent to it, never your mobile number. Its answers are checked against your own words before use.</p>
+
+  <h2 id="share">3. Who can see it</h2>
+  <ul>
+    <li><b>The ward officers and staff</b> handling complaints in your area: the complaint, place, photo, your words and the details you gave; your number only when they need to call you, for example to check the report (every time an officer views it is recorded). Their notes about your complaint are internal.</li>
+    <li><b>Government complaint systems</b> the complaint is filed into (e.g. Sahaaya), under their own privacy terms.</li>
+    <li><b>Service providers</b> that run parts of the service (hosting, SMS, speech or AI), only as needed, under contract. [List them for the deployment.]</li>
+    <li>Nobody else. We do not sell or publish personal data.</li>
+  </ul>
+
+  <h2 id="keep">4. How long we keep it</h2>
+  <p>Complaints are kept while they are open and for [12] months after they are closed, then deleted or anonymised. Your mobile number is removed from closed complaints after [90] days. [The deploying department sets these periods.]</p>
+
+  <h2 id="rights">5. Your rights and your consent</h2>
+  <p>Giving your mobile number is your choice. When you give it, you are asked to agree to these terms. You may:</p>
+  <ul>
+    <li><b>Withdraw your consent</b> at any time: we stop sending updates and remove your number from your complaints.</li>
+    <li><b>Ask what we hold</b> about you, and ask us to <b>correct</b> or <b>delete</b> it.</li>
+    <li><b>Complain</b> to the grievance officer below, and if not satisfied, to the Data Protection Board of India.</li>
+  </ul>
+  <p>These rights follow India's Digital Personal Data Protection Act, 2023.</p>
+
+  <h2 id="terms">6. Terms of use</h2>
+  <ul>
+    <li><b>Not an emergency service.</b> For danger to life (live wires, gas leaks, fire, open manholes) call <b>112</b> first. Heli Saaku marks such reports urgent, but cannot respond in person.</li>
+    <li><b>Report honestly.</b> Do not file false, abusive or repeated reports, or put other people's personal details in a complaint.</li>
+    <li><b>No promise of a repair date.</b> Heli Saaku passes your complaint to the city; the city decides and does the work.</li>
+    <li><b>Check before filing.</b> You see the whole complaint and can change any part before it is filed. Filing confirms it is correct to the best of your knowledge.</li>
+    <li><b>The service may change</b> or pause, for example during a pilot.</li>
+  </ul>
+
+  <h2 id="contact">7. Contact</h2>
+  <p>Grievance officer: [name, designation, department] · [email] · [phone] · [office address]. We aim to reply within [7] working days.</p>
+  <p>Prototype contact: the Heli Saaku team, through the project's GitHub page.</p>
+</main>
+<script src="/theme.js" defer></script>
+</body>
+</html>

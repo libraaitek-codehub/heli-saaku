@@ -1,0 +1,28 @@
+services:
+  heli-saaku:
+    build: .
+    ports:
+      - "3000:3000"
+    # All keys are optional. With none set, the app runs on the browser's own
+    # voice and rule-based form filling. Copy .env.example to .env to add keys.
+    environment:
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - GEMINI_MODEL=${GEMINI_MODEL:-}
+      - LLM_PROVIDER=${LLM_PROVIDER:-}
+      - SARVAM_LLM_MODEL=${SARVAM_LLM_MODEL:-}
+      - UNDERSTANDING=${UNDERSTANDING:-}
+      - SARVAM_API_KEY=${SARVAM_API_KEY:-}
+      - SARVAM_SPEAKER=${SARVAM_SPEAKER:-}
+      - WISPR_API_KEY=${WISPR_API_KEY:-}
+      - EMBED_ALLOWED_ORIGINS=${EMBED_ALLOWED_ORIGINS:-}
+      - ORG_NAME=${ORG_NAME:-}
+      - ORG_LOGO_URL=${ORG_LOGO_URL:-}
+      - OFFICER_DEMO=${OFFICER_DEMO:-}
+      - OFFICERS_FILE=${OFFICERS_FILE:-}
+      - GEOCODER=${GEOCODER:-}
+    volumes:
+      - heli-data:/app/runtime
+    restart: unless-stopped
+volumes:
+  heli-data:

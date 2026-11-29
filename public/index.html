@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#051519">
+<title>Heli Saaku · Just say it</title>
+<meta name="description" content="Report a pothole, garbage, a broken streetlight or a live wire in Bengaluru just by speaking, in Kannada, Hindi, Tamil or English. No forms.">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('hs.theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){document.documentElement.dataset.theme='dark'}</script>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Noto+Sans+Kannada:wght@600;700&family=Noto+Sans+Devanagari:wght@600&family=Noto+Sans+Tamil:wght@600&display=swap">
+<link rel="stylesheet" href="/styles.css">
+<style>
+/* Landing page. Every block is a normal flex/grid item (no absolute
+   positioning), so nothing can overlap at any width. */
+.page { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+nav { display: flex; align-items: center; gap: 10px; padding: 14px 0; flex-wrap: wrap; }
+nav .links { display: flex; gap: 8px; margin-left: auto; flex-wrap: wrap; }
+
+.hero2 { display: grid; grid-template-columns: 1.15fr .85fr; gap: 28px; align-items: center; padding: 20px 0 28px; }
+.hero2 h1 { margin: 0; font-size: clamp(27px, 3.6vw, 42px); line-height: 1.15; letter-spacing: -.4px; }
+.hero2 h1 .kn { display: block; color: var(--accent-ink); font-size: .72em; margin-bottom: 6px; }
+.hero2 p.lead { font-size: 16px; line-height: 1.55; color: var(--muted); margin: 14px 0 18px; max-width: 520px; }
+.cta { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.cta .primary { text-decoration: none; display: inline-flex; align-items: center; gap: 10px; }
+.langline { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+.langline a { text-decoration: none; color: inherit; font-weight: 700; padding: 7px 11px; border-radius: 12px; border: 1px solid var(--control-border); background: var(--control); font-size: 14px; }
+.langline a:hover, .langline a:focus-visible { border-color: var(--accent); }
+.talkcard { border-radius: 28px; padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+.talkcard .orbrow { display: flex; justify-content: center; padding: 8px 0 4px; }
+.sec { padding: 22px 0; }
+.sec h2 { margin: 0 0 12px; font-size: 20px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.tile { border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.tile b { font-size: 16px; }
+.tile .num { font-size: 26px; font-weight: 800; color: var(--accent-ink); }
+.stepno { width: 28px; height: 28px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; color: #04211d; background: linear-gradient(180deg, #7bffe6, #22c9ac); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips span { padding: 8px 12px; border-radius: 999px; border: 1px solid var(--control-border); background: var(--control); font-weight: 700; font-size: 13.5px; }
+.chips span.danger { border-color: var(--danger); color: var(--danger-ink); background: var(--danger-tint); }
+.track { display: flex; gap: 8px; max-width: 460px; }
+.track .input { flex: 1; min-width: 0; }
+.foot { padding: 22px 0 30px; font-size: 13px; color: var(--faint); display: flex; gap: 14px; flex-wrap: wrap; justify-content: space-between; border-top: 1px solid var(--line); margin-top: 10px; }
+.danger-strip { border-radius: 16px; padding: 11px 14px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; background: var(--danger-tint); border: 1px solid var(--danger); color: var(--danger-ink); }
+.danger-strip a { color: #fff; background: var(--danger); border-radius: 12px; padding: 9px 14px; font-weight: 800; text-decoration: none; }
+@media (max-width: 860px) {
+  .hero2 { grid-template-columns: 1fr; padding-top: 6px; }
+  .grid4 { grid-template-columns: 1fr 1fr; }
+  .grid3 { grid-template-columns: 1fr; }
+}
+@media (max-width: 420px) {
+  .page { padding: 0 16px; }
+  nav .links .hide-sm { display: none; }
+  .hero2 p.lead { font-size: 16px; }
+  .cta .primary, .cta .secondary { width: 100%; justify-content: center; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <nav aria-label="Main">
+    <span class="brand"><span class="orb tiny" aria-hidden="true"></span><span class="kn" data-i18n="brand">Heli Saaku</span></span>
+    <div class="links">
+      <select class="lang-select" data-lang-select></select>
+      <a class="pill" href="#track" data-i18n="navTrack">Track</a>
+      <a class="pill hide-sm" href="#how" data-i18n="navHow">How it works</a>
+      <button class="iconbtn sm theme-toggle" data-theme-toggle type="button" aria-label="Switch background"></button>
+    </div>
+  </nav>
+  <div class="org-bar" data-org-bar hidden></div>
+
+  <header class="hero2">
+    <div>
+      <h1><span class="kn" data-i18n="brand">Heli Saaku</span><span data-i18n="heroTitle">Just say it. The city hears you.</span></h1>
+      <p class="lead" data-i18n="heroLead">Report a pothole, uncollected garbage, a broken streetlight or a fallen wire by speaking, in your own language. No forms, no login. We fill the government complaint form for you and tell you when it's fixed.</p>
+      <div class="cta">
+        <a class="primary" href="/report">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+          <span data-i18n="ctaReport">Report a problem</span>
+        </a>
+        <a class="secondary" href="#track" style="text-decoration: none; display: inline-flex; align-items: center" data-i18n="ctaTrack">Track my complaint</a>
+      </div>
+      <div class="langline" aria-label="Start in your language · ನಿಮ್ಮ ಭಾಷೆಯಲ್ಲಿ ಶುರುಮಾಡಿ">
+        <a href="/report?lang=kn" lang="kn">ಕನ್ನಡದಲ್ಲಿ ಹೇಳಿ</a>
+        <a href="/report?lang=hi" lang="hi">हिन्दी में बोलें</a>
+        <a href="/report?lang=ta" lang="ta">தமிழில் சொல்லுங்கள்</a>
+        <a href="/report?lang=en">Speak English</a>
+      </div>
+    </div>
+
+    <aside class="glass talkcard" aria-label="Example conversation">
+      <span class="lbl" data-i18n="soundsLike">What it sounds like</span>
+      <div class="b me" style="max-width: 100%">"Road alli dodda pothole ide, two weeks aaytu, bike accident aagtide"</div>
+      <div class="b bot" style="max-width: 100%" data-i18n="ex2">There are two Ganesha temples nearby. Near the bus stop or the market?</div>
+      <div class="b me" style="max-width: 100%">"Bus stop"</div>
+      <div class="b bot" style="max-width: 100%" data-i18n="ex4">5 people already reported this. Here is your complaint. Shall I file it?</div>
+      <div class="orbrow"><a class="orb mid" href="/report" data-i18n-aria="ctaReport" aria-label="Start speaking"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg></a></div>
+    </aside>
+  </header>
+
+  <div class="danger-strip" role="note">
+    <strong style="flex: 1; min-width: 200px" data-i18n="dangerStrip">Live wire, open manhole or gas leak? Stay away and call 112 first.</strong>
+    <a href="tel:112" data-i18n="call112">Call 112</a>
+  </div>
+
+  <section class="sec" id="how" aria-labelledby="how-title">
+    <h2 id="how-title" data-i18n="navHow">How it works</h2>
+    <div class="grid3">
+      <div class="glass tile"><span class="stepno">1</span><b data-i18n="how1t">Say the problem</b><span class="muted" data-i18n="how1d">In Kannada, Hindi, Tamil or English, or mixed. Tap the mic or type.</span></div>
+      <div class="glass tile"><span class="stepno">2</span><b data-i18n="how2t">Answer a few questions</b><span class="muted" data-i18n="how2d">Where, since when, anyone hurt. Only what's missing. Never more than two at a time.</span></div>
+      <div class="glass tile"><span class="stepno">3</span><b data-i18n="how3t">Check and file</b><span class="muted" data-i18n="how3d">See your complaint written out in full. Change anything by voice or typing, then say "haan".</span></div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="what-title">
+    <h2 id="what-title" data-i18n="whatTitle">What you can report</h2>
+    <div class="chips">
+      <span data-i18n="c1">Potholes</span><span data-i18n="c2">Garbage not collected</span><span data-i18n="c3">Streetlight not working</span><span data-i18n="c4">Blocked drain</span><span data-i18n="c5">No water supply</span><span data-i18n="c6">Fallen tree</span><span data-i18n="c7">Stray dogs</span><span class="danger" data-i18n="c8">Live wire (urgent)</span><span class="danger" data-i18n="c9">Open manhole (urgent)</span>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="live-title">
+    <h2 id="live-title" data-i18n="liveTitle">In the pilot wards: Malleshwaram and Rajaji Nagar</h2>
+    <div class="grid4">
+      <div class="glass tile"><span class="num" id="n-voices">0</span><span class="muted" data-i18n="s1">citizen reports</span></div>
+      <div class="glass tile"><span class="num" id="n-complaints">0</span><span class="muted" data-i18n="s2">complaints after merging repeats</span></div>
+      <div class="glass tile"><span class="num" id="n-open">0</span><span class="muted" data-i18n="s3">being worked on</span></div>
+      <div class="glass tile"><span class="num" id="n-done">0</span><span class="muted" data-i18n="s4">resolved</span></div>
+    </div>
+    <p class="faint" style="font-size: 13px; margin: 10px 0 0" data-i18n="liveNote">Bengaluru's Sahaaya system gets about 1,070 complaints a day, and 36% already come by phone call (our analysis of 1.23 million public Sahaaya records).</p>
+  </section>
+
+  <section class="sec" id="embed" aria-labelledby="embed-title">
+    <h2 id="embed-title" data-i18n="embedTitle">Add Heli Saaku to your website</h2>
+    <p class="muted" style="margin: 0 0 10px; max-width: 640px" data-i18n="embedLead">Ward offices, residents' associations and city portals can add the voice complaint button with one line. Every feature comes with it: four languages, hands-free voice, the danger check, the editable form and filing to the ward officer.</p>
+    <pre class="glass" style="border-radius: 14px; padding: 12px 14px; overflow-x: auto; font-size: 13px; margin: 0"><code id="embed-code"></code></pre>
+    <p style="margin: 10px 0 0"><a href="/embed-demo" data-i18n="embedDemo">See it on a demo website</a></p>
+  </section>
+
+  <section class="sec" id="track" aria-labelledby="track-title">
+    <h2 id="track-title" data-i18n="trackTitle">Track a complaint</h2>
+    <form class="track" action="/report" method="get">
+      <label class="sr" for="track-id" data-i18n="complaintNo">Complaint number</label>
+      <input class="input" id="track-id" name="track" data-i18n-ph="trackPh" placeholder="e.g. HS-10431" required pattern="[Hh][Ss]-?\d+" autocomplete="off">
+      <button class="secondary" type="submit" data-i18n="find">Find</button>
+    </form>
+  </section>
+
+  <footer class="foot">
+    <span data-i18n="homeFooter">Heli Saaku prototype · fills Bengaluru's Sahaaya complaint form · your number is never shown publicly</span>
+    <span data-i18n="dataCredit">Data: Sahaaya (ODbL)</span>
+    <a href="/officer" class="faint" data-i18n="staffSignIn">Staff sign-in</a>
+  </footer>
+</div>
+<script>
+document.getElementById('embed-code').textContent = `<script src="${location.origin}/embed.js" data-lang="kn" async><\/script>`;
+fetch('/api/stats').then((r) => r.json()).then((s) => {
+  document.getElementById('n-voices').textContent = s.voices;
+  document.getElementById('n-complaints').textContent = s.complaints;
+  document.getElementById('n-open').textContent = s.open;
+  document.getElementById('n-done').textContent = s.resolved;
+}).catch(() => {});
+</script>
+<script type="module" src="/i18n/ui.js"></script>
+<script src="/theme.js" defer></script>
+<script src="/org.js" defer></script>
+</body>
+</html>

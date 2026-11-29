@@ -1,0 +1,2577 @@
+{
+ "rows": 1230890,
+ "years": {
+  "1900": 47,
+  "2020": 91620,
+  "2021": 103504,
+  "2022": 118394,
+  "2023": 119140,
+  "2024": 207016,
+  "2025": 342560,
+  "2026": 248182,
+  "2048": 427
+ },
+ "categories": [
+  [
+   "Electrical",
+   429277
+  ],
+  [
+   "Solid Waste (Garbage) Related",
+   361295
+  ],
+  [
+   "Road Maintenance(Engg)",
+   175522
+  ],
+  [
+   "Forest",
+   57769
+  ],
+  [
+   "veterinary",
+   51953
+  ],
+  [
+   "Health Dept",
+   42281
+  ],
+  [
+   "E khata / Khata services",
+   24992
+  ],
+  [
+   "Road Infrastructure",
+   20174
+  ],
+  [
+   "Others",
+   13634
+  ],
+  [
+   "Storm  Water Drain(SWD)",
+   8589
+  ],
+  [
+   "Revenue Department",
+   8435
+  ],
+  [
+   "Town Planning",
+   6613
+  ],
+  [
+   "Parks and Play grounds",
+   6105
+  ],
+  [
+   "Advertisement",
+   5409
+  ],
+  [
+   "Markets",
+   3980
+  ],
+  [
+   "Sanitation",
+   3568
+  ],
+  [
+   "Lakes",
+   3192
+  ],
+  [
+   "CORONA COVID19",
+   2044
+  ],
+  [
+   "Water Crisis",
+   1147
+  ],
+  [
+   "Traffic Engineer Cell (TEC)",
+   1006
+  ],
+  [
+   "Indira Canteen",
+   828
+  ],
+  [
+   "Optical Fiber Cables (OFC)",
+   607
+  ],
+  [
+   "Plastic",
+   378
+  ],
+  [
+   "Information Technology",
+   356
+  ],
+  [
+   "Property Tax services",
+   344
+  ],
+  [
+   "Estate",
+   334
+  ],
+  [
+   "Projects Central",
+   331
+  ],
+  [
+   "Call Center",
+   235
+  ],
+  [
+   "Welfare Schemes",
+   225
+  ],
+  [
+   "BBMP Election Branch",
+   137
+  ],
+  [
+   "Education",
+   128
+  ],
+  [
+   "Major Roads",
+   2
+  ]
+ ],
+ "sub_categories": [
+  [
+   "Electrical",
+   "Street Light Not Working",
+   406107
+  ],
+  [
+   "Solid Waste (Garbage) Related",
+   "Garbage dump",
+   138009
+  ],
+  [
+   "Solid Waste (Garbage) Related",
+   "Garbage vehicle not arrived",
+   134416
+  ],
+  [
+   "Road Maintenance(Engg)",
+   "Potholes",
+   49308
+  ],
+  [
+   "Road Maintenance(Engg)",
+   "Road side drains",
+   34321
+  ],
+  [
+   "Solid Waste (Garbage) Related",
+   "Sweeping not done",
+   31893
+  ],
+  [
+   "Forest",
+   "obstructions Branches / Trees.",
+   27855
+  ],
+  [
+   "Forest",
+   "Removal of dead/fallen trees",
+   26660
+  ],
+  [
+   "Road Maintenance(Engg)",
+   "Debris Removal / Construction Material",
+   24784
+  ],
+  [
+   "Road Maintenance(Engg)",
+   "footpath encroachment",
+   20396
+  ],
+  [
+   "Road Infrastructure",
+   "Road Infrastructure",
+   20173
+  ],
+  [
+   "veterinary",
+   "Stray dog related complaints",
+   16065
+  ],
+  [
+   "Health Dept",
+   "Dengue positive",
+   14470
+  ],
+  [
+   "Road Maintenance(Engg)",
+   "Road cutting",
+   13854
+  ],
+  [
+   "Others",
+   "Others",
+   13633
+  ],
+  [
+   "Solid Waste (Garbage) Related",
+   "Garbage dumping in vacant sites",
+   13530
+  ],
+  [
+   "Solid Waste (Garbage) Related",
+   "Dead animal(s)",
+   13081
+  ],
+  [
+   "Road Maintenance(Engg)",
+   "Footpath",
+   12707
+  ],
+  [
+   "veterinary",
+   "Animal birth control/neutering of stray dogs",
+   11697
+  ],
+  [
+   "Road Maintenance(Engg)",
+   "water stagnation",
+   11184
+  ],
+  [
+   "Electrical",
+   "Requirement For New Street Lights",
+   9996
+  ],
+  [
+   "Solid Waste (Garbage) Related",
+   "Burning of Garbage in Open Space",
+   9933
+  ],
+  [
+   "Health Dept",
+   "Increase in mosquito density",
+   9560
+  ],
+  [
+   "E khata / Khata services",
+   "Other Khata / ekhata issues",
+   7698
+  ],
+  [
+   "Electrical",
+   "Street Lights Switched On During Day Time",
+   6922
+  ],
+  [
+   "Solid Waste (Garbage) Related",
+   "Complaint against SW collector/ SWM official for violation of SWM Rules",
+   6532
+  ],
+  [
+   "Health Dept",
+   "Air/Noise pollution",
+   5661
+  ],
+  [
+   "Solid Waste (Garbage) Related",
+   "Garbage transfer not as per norms & area not kept clean",
+   5419
+  ],
+  [
+   "Storm  Water Drain(SWD)",
+   "Maintenance of SWD",
+   5028
+  ],
+  [
+   "Health Dept",
+   "Spraying",
+   4961
+  ],
+  [
+   "Revenue Department",
+   "Khata Services (Registration, Transfer, Bifurcation and Amalgamation)",
+   4911
+  ],
+  [
+   "Road Maintenance(Engg)",
+   "UnAuthorised Constructions",
+   4809
+  ],
+  [
+   "Advertisement",
+   "Flex and banners",
+   4779
+  ],
+  [
+   "veterinary",
+   "Animal Rescue - Not well - Requires attention",
+   4607
+  ],
+  [
+   "veterinary",
+   "Stray/Rabid dog bite",
+   4516
+  ],
+  [
+   "E khata / Khata services",
+   "Ekhata missing in online",
+   4068
+  ],
+  [
+   "Solid Waste (Garbage) Related",
+   "Public dustbins not cleaned",
+   3947
+  ],
+  [
+   "Markets",
+   "Encroachment",
+   3813
+  ],
+  [
+   "Town Planning",
+   "Construction not done as per approved plan (Building Bye Law Violations)",
+   3637
+  ],
+  [
+   "veterinary",
+   "Fatally injured - Needs immediate attention",
+   3532
+  ],
+  [
+   "Health Dept",
+   "Fogging",
+   3523
+  ],
+  [
+   "veterinary",
+   "shifting of the street dogs to other places",
+   3349
+  ],
+  [
+   "Parks and Play grounds",
+   "Issues Related to Parks/Medians/Circles/Island.",
+   3306
+  ],
+  [
+   "Solid Waste (Garbage) Related",
+   "Garbage nuisance while transporting",
+   3305
+  ],
+  [
+   "Forest",
+   "Issues related Snakes/Birds/Monkeys",
+   3254
+  ],
+  [
+   "E khata / Khata services",
+   "ekhata approval pending with ARO",
+   3132
+  ],
+  [
+   "veterinary",
+   "Anti Rabies Vaccination of stray dogs",
+   3009
+  ],
+  [
+   "Electrical",
+   "Park Lights Not Working",
+   2479
+  ],
+  [
+   "Road Maintenance(Engg)",
+   "water leakage on road",
+   2333
+  ],
+  [
+   "Health Dept",
+   "Unhygienic premises in Hotel etc",
+   2231
+  ],
+  [
+   "Storm  Water Drain(SWD)",
+   "Sewerage water left in SWD",
+   2177
+  ],
+  [
+   "Electrical",
+   "Earthing Issue relate to Electric Poles/Panel Boards",
+   2097
+  ],
+  [
+   "Sanitation",
+   "Urination in Public/Open Defecation",
+   2090
+  ],
+  [
+   "E khata / Khata services",
+   "Technical Issue In Ekhata",
+   2051
+  ],
+  [
+   "E khata / Khata services",
+   "new Khata / Ekhata registration / creation",
+   1950
+  ],
+  [
+   "veterinary",
+   "Stray cattle related complaints",
+   1906
+  ],
+  [
+   "Town Planning",
+   "UnAuthorised Building Constructions",
+   1905
+  ],
+  [
+   "Road Maintenance(Engg)",
+   "Overhanging cables",
+   1823
+  ],
+  [
+   "E khata / Khata services",
+   "Ekhata Other corrections",
+   1790
+  ],
+  [
+   "Electrical",
+   "Open Electrical Junction Box",
+   1676
+  ],
+  [
+   "E khata / Khata services",
+   "Ekhata - name correction",
+   1665
+  ],
+  [
+   "Parks and Play grounds",
+   "Gym/Children Play equipment in the parks",
+   1444
+  ],
+  [
+   "Storm  Water Drain(SWD)",
+   "Garbage thrown in storm water drain",
+   1383
+  ],
+  [
+   "Revenue Department",
+   "Discrepancy In Khata Certificate and Khata Extract",
+   1230
+  ],
+  [
+   "Lakes",
+   "Lake not maintained properly",
+   1147
+  ],
+  [
+   "Water Crisis",
+   "Water related issue",
+   1147
+  ],
+  [
+   "Revenue Department",
+   "Unable to generate the property tax challan",
+   1125
+  ],
+  [
+   "Solid Waste (Garbage) Related",
+   "Segregation of waste is not done",
+   1070
+  ],
+  [
+   "E khata / Khata services",
+   "Khata / Ekhata mutation / transfer",
+   1055
+  ],
+  [
+   "CORONA COVID19",
+   "Others",
+   1047
+  ],
+  [
+   "Traffic Engineer Cell (TEC)",
+   "TEC",
+   1006
+  ],
+  [
+   "Lakes",
+   "Sewage inflow to lake",
+   915
+  ],
+  [
+   "Town Planning",
+   "Noise during Building Construction",
+   915
+  ],
+  [
+   "Sanitation",
+   "Public toilet(s) blockage",
+   862
+  ],
+  [
+   "Revenue Department",
+   "Unable to Generate the receipt after property tax payment.",
+   778
+  ],
+  [
+   "veterinary",
+   "Mutton/Chicken/fish stall Unhygienic maintenance",
+   778
+  ],
+  [
+   "Parks and Play grounds",
+   "Environmental protection",
+   776
+  ],
+  [
+   "E khata / Khata services",
+   "Ekhata Area Correction",
+   651
+  ],
+  [
+   "Advertisement",
+   "Unsafe Hoardings",
+   630
+  ],
+  [
+   "Optical Fiber Cables (OFC)",
+   "Without permission digging of road",
+   606
+  ],
+  [
+   "CORONA COVID19",
+   "Government regulations not being followed",
+   577
+  ],
+  [
+   "Parks and Play grounds",
+   "Play Grounds",
+   540
+  ],
+  [
+   "veterinary",
+   "Stray pig related complaints",
+   500
+  ],
+  [
+   "Health Dept",
+   "Delay in issue of Trade licence",
+   496
+  ],
+  [
+   "Sanitation",
+   "Public toilet(s) cleaning",
+   437
+  ],
+  [
+   "Health Dept",
+   "Indira Canteen",
+   412
+  ],
+  [
+   "Revenue Department",
+   "Others (JC)",
+   391
+  ],
+  [
+   "Plastic",
+   "Use of banned single use plastic",
+   378
+  ],
+  [
+   "Lakes",
+   "Dumping of garbage into lake",
+   324
+  ],
+  [
+   "veterinary",
+   "Pet dog licence",
+   321
+  ],
+  [
+   "Indira Canteen",
+   "Food Quality",
+   310
+  ],
+  [
+   "veterinary",
+   "Animal Cruelty/Ill-Treated / Abused",
+   301
+  ],
+  [
+   "Health Dept",
+   "Zonal Violation of the Building",
+   280
+  ],
+  [
+   "E khata / Khata services",
+   "E-Khata Non-Technical Issues",
+   277
+  ],
+  [
+   "Health Dept",
+   "Birth & Death Registration",
+   254
+  ],
+  [
+   "E khata / Khata services",
+   "Other (JC)",
+   242
+  ],
+  [
+   "Estate",
+   "Encroachment",
+   238
+  ],
+  [
+   "veterinary",
+   "Dog, cat Poor conditions / Breeding license validation",
+   206
+  ],
+  [
+   "Information Technology",
+   "Others(Technical or Software Issues)",
+   185
+  ],
+  [
+   "Lakes",
+   "Lake being encroached",
+   182
+  ],
+  [
+   "Information Technology",
+   "App Related Issues",
+   171
+  ],
+  [
+   "CORONA COVID19",
+   "Overcharging",
+   170
+  ],
+  [
+   "Lakes",
+   "Lake fencing damaged",
+   170
+  ],
+  [
+   "Lakes",
+   "Dying of fishes in lake",
+   166
+  ],
+  [
+   "E khata / Khata services",
+   "Ekhata in previous owner name",
+   165
+  ],
+  [
+   "Indira Canteen",
+   "Food Quantity",
+   163
+  ],
+  [
+   "Solid Waste (Garbage) Related",
+   "Garbage Near Railway Tracks",
+   158
+  ],
+  [
+   "Town Planning",
+   "Delay in issuing building permit",
+   156
+  ],
+  [
+   "veterinary",
+   "Street dogs attacking-pet Dogs",
+   156
+  ],
+  [
+   "Health Dept",
+   "Unhygienic  premises in hospital",
+   154
+  ],
+  [
+   "Projects Central",
+   "Potholes",
+   154
+  ],
+  [
+   "Health Dept",
+   "Unavailability of staff",
+   149
+  ],
+  [
+   "CORONA COVID19",
+   "Some other person affected from COVID",
+   147
+  ],
+  [
+   "Call Center",
+   "others",
+   144
+  ],
+  [
+   "veterinary",
+   "Request for New feeder Points",
+   135
+  ],
+  [
+   "Sanitation",
+   "No water supply in public toilet(s)",
+   129
+  ],
+  [
+   "Indira Canteen",
+   "Others",
+   122
+  ],
+  [
+   "E khata / Khata services",
+   "Do not issue ekhata",
+   117
+  ],
+  [
+   "Lakes",
+   "Dumping of construction & Demolition waste in to lake",
+   115
+  ],
+  [
+   "Property Tax services",
+   "Other property tax issues",
+   115
+  ],
+  [
+   "Indira Canteen",
+   "Staff Related",
+   112
+  ],
+  [
+   "CORONA COVID19",
+   "Stockout",
+   102
+  ],
+  [
+   "veterinary",
+   "Aged street dogs please take action",
+   101
+  ],
+  [
+   "veterinary",
+   "Request for ABC",
+   100
+  ],
+  [
+   "veterinary",
+   "Feeder Harassment by Association / Gated Community",
+   91
+  ],
+  [
+   "Property Tax services",
+   "Property tax owner name not updated",
+   91
+  ],
+  [
+   "Call Center",
+   "Call center Issues",
+   91
+  ],
+  [
+   "BBMP Election Branch",
+   "Epic Details Corrections",
+   91
+  ],
+  [
+   "Projects Central",
+   "Road furnitures",
+   85
+  ],
+  [
+   "E khata / Khata services",
+   "eKhata - name Mismatch",
+   84
+  ],
+  [
+   "Health Dept",
+   "Non availability of drugs",
+   80
+  ],
+  [
+   "Welfare Schemes",
+   "Onti Mane",
+   80
+  ],
+  [
+   "veterinary",
+   "Animal Cruelty/Relocated",
+   73
+  ],
+  [
+   "veterinary",
+   "Dog bite pet dog",
+   73
+  ],
+  [
+   "veterinary",
+   "Feeder Harassment  by Individual / Mob but no association",
+   72
+  ],
+  [
+   "Education",
+   "Infrastructure related Issues.",
+   68
+  ],
+  [
+   "Lakes",
+   "Insufficient lake security personnel",
+   68
+  ],
+  [
+   "Markets",
+   "Illegal Parking",
+   66
+  ],
+  [
+   "veterinary",
+   "Animal Death Need cremartion support",
+   65
+  ],
+  [
+   "Lakes",
+   "Lake gates are not opened as per the prescribed timing",
+   62
+  ],
+  [
+   "veterinary",
+   "Street dog Adaptation process details",
+   54
+  ],
+  [
+   "Estate",
+   "Violation of rules by property Leasers",
+   51
+  ],
+  [
+   "Health Dept",
+   "Non availability of vaccines",
+   50
+  ],
+  [
+   "Sanitation",
+   "No electricity in public toilet(s)",
+   48
+  ],
+  [
+   "E khata / Khata services",
+   "eKhata amalgamation",
+   47
+  ],
+  [
+   "BBMP Election Branch",
+   "Electoral Roll Objections",
+   46
+  ],
+  [
+   "Projects Central",
+   "Drainage blockage",
+   45
+  ],
+  [
+   "Property Tax services",
+   "Unable to generate receipt after property tax payment",
+   45
+  ],
+  [
+   "Welfare Schemes",
+   "Issues Regarding SC/ST Schemes.",
+   43
+  ],
+  [
+   "Markets",
+   "Violation of rules by Shop rent / Leaser",
+   42
+  ],
+  [
+   "Property Tax services",
+   "Issues in property tax portal",
+   42
+  ],
+  [
+   "veterinary",
+   "\"Pet licensing / Pet shop licensing  / Breeder licensing \"",
+   41
+  ],
+  [
+   "veterinary",
+   "Animal caught disease post surgery",
+   41
+  ],
+  [
+   "Indira Canteen",
+   "Cleanliness of Canteen /Food Area",
+   40
+  ],
+  [
+   "Education",
+   "Academic Issues.",
+   39
+  ],
+  [
+   "Parks and Play grounds",
+   "Inspection not done",
+   38
+  ],
+  [
+   "Lakes",
+   "Lake water misused",
+   38
+  ],
+  [
+   "Indira Canteen",
+   "Cleanliness",
+   36
+  ],
+  [
+   "Projects Central",
+   "Stagnation of water on road/ Water logging",
+   33
+  ],
+  [
+   "veterinary",
+   "Need NGO's location and details",
+   31
+  ],
+  [
+   "Estate",
+   "Payment/Rent issues",
+   31
+  ],
+  [
+   "Welfare Schemes",
+   "Schemes Related to BCM Program",
+   29
+  ],
+  [
+   "Welfare Schemes",
+   "Senior  Citizen",
+   29
+  ],
+  [
+   "Welfare Schemes",
+   "Women Welfare Program",
+   27
+  ],
+  [
+   "veterinary",
+   "Illegal pet shop / Animal cruelty / license check",
+   27
+  ],
+  [
+   "Property Tax services",
+   "unable to generate property tax challan",
+   25
+  ],
+  [
+   "Property Tax services",
+   "Property tax refund / adjustment",
+   24
+  ],
+  [
+   "Markets",
+   "Trade License",
+   24
+  ],
+  [
+   "Markets",
+   "Garbage In Market Premises",
+   22
+  ],
+  [
+   "Indira Canteen",
+   "Water quality",
+   20
+  ],
+  [
+   "veterinary",
+   "Awareness session / Request for a session",
+   19
+  ],
+  [
+   "Indira Canteen",
+   "Billing related",
+   19
+  ],
+  [
+   "veterinary",
+   "Animal Surgery gone wrong",
+   18
+  ],
+  [
+   "Welfare Schemes",
+   "Schemes Related to Physically Abled Person",
+   17
+  ],
+  [
+   "veterinary",
+   "Illegal meat shop / Animal cruelty / license check",
+   15
+  ],
+  [
+   "veterinary",
+   "Request for ARV",
+   15
+  ],
+  [
+   "Estate",
+   "BBMP  Properties Lease issues",
+   14
+  ],
+  [
+   "Projects Central",
+   "Street light issues",
+   14
+  ],
+  [
+   "veterinary",
+   "Animal died post surgery",
+   12
+  ],
+  [
+   "Education",
+   "Examination Related Issues",
+   10
+  ],
+  [
+   "veterinary",
+   "Vaccination gone wrong",
+   9
+  ],
+  [
+   "veterinary",
+   "Animal Death Need to file FIR",
+   8
+  ],
+  [
+   "veterinary",
+   "Collect the food available to feed dogs",
+   8
+  ],
+  [
+   "Education",
+   "Parent-Teachers Meeting",
+   7
+  ],
+  [
+   "Markets",
+   "Rent Payment",
+   7
+  ],
+  [
+   "Indira Canteen",
+   "Cleanliness of Utensils",
+   6
+  ],
+  [
+   "Markets",
+   "Payment Issues",
+   6
+  ],
+  [
+   "Lakes",
+   "Unauthorised entry of Public during Nights",
+   4
+  ],
+  [
+   "Education",
+   "Sports and co- Curricular Activities",
+   4
+  ],
+  [
+   "veterinary",
+   "Animal died post vaccination",
+   2
+  ],
+  [
+   "Property Tax services",
+   "Request for property tax exemption",
+   2
+  ],
+  [
+   "Sanitation",
+   "Dead animal(s)",
+   1
+  ],
+  [
+   "Storm  Water Drain(SWD)",
+   "Street Light Not Working",
+   1
+  ],
+  [
+   "Lakes",
+   "Inspection not done",
+   1
+  ],
+  [
+   "Road Maintenance(Engg)",
+   "Street Light Not Working",
+   1
+  ],
+  [
+   "Solid Waste (Garbage) Related",
+   "Others",
+   1
+  ],
+  [
+   "Major Roads",
+   "Food Quality",
+   1
+  ],
+  [
+   "Road Infrastructure",
+   "Illegal Parking",
+   1
+  ],
+  [
+   "Road Maintenance(Engg)",
+   "Garbage vehicle not arrived",
+   1
+  ],
+  [
+   "Major Roads",
+   "Road Infrastructure",
+   1
+  ],
+  [
+   "Road Maintenance(Engg)",
+   "Overcharging",
+   1
+  ],
+  [
+   "Optical Fiber Cables (OFC)",
+   "Road cutting",
+   1
+  ],
+  [
+   "Others",
+   "Garbage vehicle not arrived",
+   1
+  ],
+  [
+   "Parks and Play grounds",
+   "Sweeping not done",
+   1
+  ],
+  [
+   "CORONA COVID19",
+   "Non availability of vaccines",
+   1
+  ],
+  [
+   "Sanitation",
+   "Garbage dumping in vacant sites",
+   1
+  ],
+  [
+   "Solid Waste (Garbage) Related",
+   "Debris Removal / Construction Material",
+   1
+  ]
+ ],
+ "zones": [
+  [
+   "East",
+   205686
+  ],
+  [
+   "South",
+   203421
+  ],
+  [
+   "Mahadevapura",
+   188384
+  ],
+  [
+   "Bommanahalli",
+   170358
+  ],
+  [
+   "RRNagar",
+   156564
+  ],
+  [
+   "West",
+   138897
+  ],
+  [
+   "Yelahanka",
+   121095
+  ],
+  [
+   "Dasarahalli",
+   39423
+  ],
+  [
+   "BBMP HO",
+   1335
+  ],
+  [
+   "Rajarajeshwarinagar",
+   1077
+  ],
+  [
+   "Byatarayanapura",
+   1049
+  ],
+  [
+   "Jayanagar",
+   921
+  ],
+  [
+   "Malleshwaram",
+   667
+  ],
+  [
+   "",
+   587
+  ],
+  [
+   "K.R. PURA",
+   540
+  ],
+  [
+   "Gandhinagara",
+   525
+  ],
+  [
+   "C.V. Raman Nagar",
+   361
+  ]
+ ],
+ "wards_count": 485,
+ "zone_wards": {
+  "RRNagar": [
+   "Bangarappa Nagara",
+   "Byatarayanapura",
+   "Chikkalasandra",
+   "Chokkasandra",
+   "Deepanjali Nagara",
+   "Dodda Bidarkallu",
+   "Dr Rajkumar Ward",
+   "Govindraja Nagara",
+   "H.M.T",
+   "Hampi Nagar",
+   "Hegganahalli",
+   "Hemmigepura",
+   "Herohalli",
+   "Hosahalli",
+   "Hosakerehalli",
+   "J.P PARK",
+   "J.P.Park",
+   "Jalahalli",
+   "Jnanabharathi Ward",
+   "Kempegowda Layout",
+   "Kengal Hanumanthaiah West",
+   "Kengeri",
+   "Kengeri Kote ward",
+   "Konanakunte",
+   "Kottigepalya",
+   "Laggere",
+   "Lakshmidevi Nagar",
+   "Malleshwaram",
+   "Nagadevanahalli",
+   "Nagarabhavi",
+   "Padmanabhanagara",
+   "Rajagopala Nagar",
+   "Rajaji Nagar",
+   "Rajarajeshwari Nagar",
+   "Rajeshwarinagar",
+   "Shanthala Nagar",
+   "Subedarapalya",
+   "T-Dasarahalli",
+   "Talagattapura",
+   "Thindlu",
+   "Ullalu",
+   "Uttarahalli",
+   "Vasanthapura",
+   "Vinayaka Layout",
+   "Yeshwanthpur"
+  ],
+  "South": [
+   "Adi Chunchanagiri Ward",
+   "Adugodi",
+   "Arakere",
+   "Ashoka Nagara",
+   "Attigupe",
+   "Attiguppe",
+   "Avalahalli",
+   "BTM Layout",
+   "Banashankari Temple Ward",
+   "Bapuji Nagar",
+   "Basavanagudi",
+   "Beguru",
+   "Bellandur",
+   "Benniganahalli",
+   "Bommanahalli",
+   "Byrasandra",
+   "Chamrajpet",
+   "Chikkalasandra",
+   "D.V Gundappa Ward",
+   "Deepanjali Nagar",
+   "Dharmaraya Swamy Temple Ward",
+   "Dharmarayaswamy Temple Ward",
+   "Domlur",
+   "Ejipura",
+   "Gali Anjaneya Swamy Temple Ward",
+   "Gali Anjaneya Temple Ward",
+   "Gandhi Nagar",
+   "Ganeshmandira Ward",
+   "Giri Nagar",
+   "Govindraja Nagara",
+   "Gurappanapalya",
+   "Hampi Nagar",
+   "Hanumantha Nagar",
+   "Hemmigepura",
+   "Hombegowda Nagar",
+   "Hosahalli",
+   "Hosakerehalli",
+   "J.P Nagar",
+   "J.P.Nagar",
+   "Jakkasandra",
+   "Jayanagar East",
+   "Jayangar",
+   "Kadirenahalli",
+   "Kadugodi",
+   "Kane Muneshwara Ward",
+   "Karisandra",
+   "Kathriguppe",
+   "Katriguppe",
+   "Kempapura Agrahara",
+   "Konanakunte",
+   "Koramangala",
+   "Kormangala West",
+   "Kumaraswamy Layout",
+   "Kushal Nagar",
+   "Lakkasandra",
+   "Madiwala",
+   "Muneshwara Block",
+   "Padmanabha Nagar",
+   "Pattabhiram Nagar",
+   "Pattabhirama Nagara",
+   "Puttenahalli",
+   "Sarakki",
+   "Shakambari Nagar",
+   "Shakambarinagara",
+   "Shakthiganapathi Nagar",
+   "Siddapura",
+   "SilverJubilee Park Ward",
+   "Someshwara Nagara",
+   "Sri Nagar",
+   "Srinivasa Nagara",
+   "Subramanyapura",
+   "Sudam Nagar",
+   "Sudduguntepalya",
+   "Sunkenahalli",
+   "Tilak Nagara",
+   "Vasanthapura",
+   "Vidyapeetha",
+   "Vijay Nagar",
+   "Visvesvarapuram",
+   "Yadiyuru"
+  ],
+  "West": [
+   "Agrahara Dasarahalli",
+   "Aramane Nagar",
+   "Attiguppe",
+   "Azad Nagar",
+   "Bangarappa Nagara",
+   "Basaveshwara Nagar",
+   "Basaveshwara Nagara",
+   "Benniganahalli",
+   "Bharathi Nagar",
+   "Binnipet",
+   "Brundavana Nagara",
+   "Byatarayanapura",
+   "Chalavadipalya",
+   "Chamrajpet",
+   "Chickpete",
+   "Chikpete",
+   "Cottonpet",
+   "Cottonpete",
+   "Dattathreya Temple",
+   "Dattatreya Ward",
+   "Dayananda Nagar",
+   "Deepanjali Nagar",
+   "Dharmaraya Swamy Temple Ward",
+   "Dharmarayaswamy Temple Ward",
+   "Doddanekkundi",
+   "Dr.Rajkumar Ward",
+   "Gandhi Nagar",
+   "Gangenahalli",
+   "Gayathri Nagar",
+   "Govindraja Nagara",
+   "IPD Salappa Ward",
+   "Jagajeevanram Nagar",
+   "Jnanabharathi Ward",
+   "K Kamaraj Ward",
+   "K.R Market",
+   "K.R.Market",
+   "Kamakshipalya",
+   "Kamalanagara",
+   "Kaveripura",
+   "Kethamaranahalli",
+   "Mahalakshmipuram",
+   "Malleshwaram",
+   "Marappana Palya",
+   "Marenahalli",
+   "Maruthi Mandira Ward",
+   "Mathikere",
+   "Moodalapalya",
+   "Nagapura",
+   "Nagarabhavi",
+   "Nagarbhavi",
+   "Nandini Layout",
+   "Nayandanahalli",
+   "Okalipuram",
+   "Padarayanapura",
+   "Peenya Industrial Area",
+   "Prakash Nagar",
+   "Raja Mayura Varma Ward",
+   "Rajaji Nagar",
+   "Rajamahal",
+   "Rayapuram",
+   "Sadashiva Nagara",
+   "Shakthiganapathi Nagar",
+   "Shankaramata",
+   "Shiva Nagar",
+   "Shivanagara",
+   "Sri Rammandira",
+   "Srinagar",
+   "Subedarapalya",
+   "Subhash Nagar",
+   "Subramanya Nagar",
+   "Sunkenahalli",
+   "Thanisandra",
+   "Vasanth Nagar",
+   "Vrushabhavati Nagar",
+   "Yeshwanthpur"
+  ],
+  "C.V. Raman Nagar": [
+   "Agaram",
+   "Ambedkarnagar",
+   "Ashokanagar",
+   "Austin Town",
+   "Benniganahalli",
+   "Cox Town",
+   "Domlur",
+   "Domluru",
+   "G.M Palya",
+   "Hoysala Nagara Central",
+   "Indiranagar",
+   "Jeevan Bhimanagar",
+   "Jogpalya",
+   "Jogupalya",
+   "Kaggadasapura",
+   "Kasturi Nagar",
+   "Kodihalli",
+   "Konena Agrahara",
+   "Krishnaiahnapalya",
+   "Nagavarapalya",
+   "Neelasandra",
+   "New Thippasandra",
+   "Newthippasandra",
+   "Old Baiyappanahalli",
+   "Shanthala Nagar",
+   "Shanthi Nagar",
+   "Shanthinagar",
+   "Vannarpet",
+   "Vinayakanagar"
+  ],
+  "Jayanagar": [
+   "Abdul Kalam Nagar",
+   "Anjanapur",
+   "Anjanapura",
+   "Banashankari Temple Ward",
+   "Beguru",
+   "Benniganahalli",
+   "Bheereshwara Nagar",
+   "Byrasandra",
+   "Chandranagara",
+   "Chikkathoguru",
+   "Doddakammanahalli",
+   "Gottigere",
+   "Gowdanapalya",
+   "Harinagar",
+   "J.P Nagar",
+   "Jayanagar East",
+   "Kadirenahalli",
+   "Kamakya Layout",
+   "Kane Muneshwara Ward",
+   "Konanakunte",
+   "Kothanur",
+   "Marenahalli South",
+   "N.A.L Layout",
+   "Naganathapura",
+   "Padmanabhanagara",
+   "Pattabhirama Nagara",
+   "RBI Layout",
+   "Sarakki",
+   "Sarvabhouma Nagar",
+   "Shakambari Nagar",
+   "Shakambarinagara",
+   "Subramanyapura",
+   "Talagattapura",
+   "Tilak Nagara",
+   "Uttarahalli",
+   "Vasanthapura",
+   "Vishwapriya Nagara",
+   "Yarab nagar",
+   "Yelachenahalli",
+   "Yelenahalli"
+  ],
+  "East": [
+   "Abdul Kalam Nagar",
+   "Agaram",
+   "Andrahalli",
+   "Banaswadi",
+   "Basavanapura",
+   "Belathur",
+   "Bellandur",
+   "Benniganahalli",
+   "Bharath Aikya Ward",
+   "Bharathi Nagar",
+   "Bhoopasandra",
+   "Byatarayanapura",
+   "Byrasandra",
+   "C.V.Raman Nagar",
+   "Chickpete",
+   "Devarajeevanahalli",
+   "Dinnur",
+   "Dodda Nekkundi",
+   "Domlur",
+   "Gandhi Nagar",
+   "Ganga Nagar",
+   "Ganganagar",
+   "Gangenahalli",
+   "Geddalahalli",
+   "Gunjur",
+   "Gurappanapalya",
+   "HBR Layout",
+   "HRBR Layout",
+   "Halasuru",
+   "Harinagar",
+   "Hebbal",
+   "Hennur",
+   "Hombegowda Nagara",
+   "Horamavu",
+   "Hoysala Nagar",
+   "Hoysala Nagara Central",
+   "Jakkasandra",
+   "Jalahalli",
+   "Jaya Chamarajendra Nagara",
+   "Jayachamarajendra Nagar",
+   "Jayamahal",
+   "Jeevan Bhimanagar",
+   "Jeevanbhima Nagar",
+   "Jnanabharathi Ward",
+   "Jogpalya",
+   "Jogupalya",
+   "Kacharakanahalli",
+   "Kadugondanahalli",
+   "Kalyan Nagar",
+   "Kammanahalli",
+   "Kasturi Nagar",
+   "Kaval Byrasandra",
+   "Kavalbyrasandra",
+   "Kempapura",
+   "Kodigehalli",
+   "Kodihalli",
+   "Konena Agrahara",
+   "Krishnaiahnapalya",
+   "Kushal Nagar",
+   "L.B Shastri Nagar",
+   "Lingarajapuram",
+   "Manorayanapalya",
+   "Maruthi Seva Nagar",
+   "Maruthi Seva Nagara",
+   "Muneshwara Nagar",
+   "Munnenkolalu",
+   "N.A.L Layout",
+   "Nada prabhu Kempegowda Nagara",
+   "Nagashettyhalli",
+   "Nagavara",
+   "Neelasandra",
+   "New Thippasandra",
+   "Newthippasandra",
+   "Panathur",
+   "Peenya",
+   "Priyadarshini Ward",
+   "Pulakeshi Nagar",
+   "Pulikeshi Nagar",
+   "R.T Nagar",
+   "Radhakrishna Temple",
+   "Rajamahal",
+   "Ramamurthy Nagar",
+   "Ramaswamy Palya",
+   "S.K.Garden",
+   "Sagayapuram",
+   "Sampangiram Nagar",
+   "Sampigehalli",
+   "Sanjay Nagar",
+   "Sarvagna Nagar",
+   "Shakthi Nagar",
+   "Shanthala Nagar",
+   "Shanthi Nagar",
+   "Shivaji Nagar",
+   "Shivanasamudra Ward",
+   "Someshwara Nagara",
+   "Subbayanapalya",
+   "Swamy Vivekananda Ward",
+   "Thanisandra",
+   "Uday Nagar",
+   "Ulsoor",
+   "Uttarahalli",
+   "V.V Puram",
+   "Vannarpet",
+   "Varthur",
+   "Vasanth Nagar",
+   "Venkat Reddy Nagara",
+   "Vishwanatha Nagenahalli",
+   "Vishwanathnagenahalli",
+   "Viswamanava Kuvempu Ward",
+   "Yelahanka Satellite Town"
+  ],
+  "Yelahanka": [
+   "Abbigere",
+   "Aerocity",
+   "Amruthahalli",
+   "Attur",
+   "Bagalagunte",
+   "Banashankari Temple Ward",
+   "Benniganahalli",
+   "Bhoopasandra",
+   "Brundavana Nagara",
+   "Byatarayanapura",
+   "Chowdeshwari Ward",
+   "Chowdeshwari ward",
+   "Dasarahalli",
+   "Dinnur",
+   "Doddabettahalli",
+   "Doddabommasandra",
+   "Ganganagar",
+   "Gangenahalli",
+   "Geddalahalli",
+   "HMT Ward",
+   "Hebbal",
+   "J.P PARK",
+   "Jakkur",
+   "Jalahalli",
+   "Jaya Chamarajendra Nagara",
+   "Jayachamarajendra Nagar",
+   "Kammagondanahalli",
+   "Kammanahalli",
+   "Kempegowda Ward",
+   "Kodigehalli",
+   "Kuvempu Nagar",
+   "Kuvempunagara",
+   "Mallasandra",
+   "Manjunatha Nagar",
+   "Manorayanapalya",
+   "Nagashettyhalli",
+   "Nagavara",
+   "Nele Maheshwaramma Temple Ward",
+   "Nyayanga Badavane",
+   "R.T Nagar",
+   "Raja Kempegowda ward",
+   "Rajarajeshwari Nagar",
+   "Shettihalli",
+   "Shettyhalli",
+   "Singapura",
+   "Singasandra",
+   "Someshwara",
+   "Thanisandra",
+   "Thindlu",
+   "Vidyaranyapura",
+   "Vishwanatha Nagenahalli",
+   "Yelahanka Satellite Town",
+   "Yelahanka old Satellite Town",
+   "Yeshwanthpura"
+  ],
+  "Mahadevapura": [
+   "A Narayanapura",
+   "A.Narayanapura",
+   "Anjanapur",
+   "Ashwath Nagar",
+   "Basavanapura",
+   "Belathur",
+   "Bellandur",
+   "Bellanduru",
+   "Benniganahalli",
+   "Bharath Aikya Ward",
+   "Bhattarahalli",
+   "Bommanahalli",
+   "Byrathi",
+   "C.V.Raman Nagar",
+   "Channasandra",
+   "Devasandra",
+   "Dodda Nekkundi",
+   "Doddanekkundi",
+   "G.M Palya",
+   "Garudachar Palya",
+   "Garudacharpalya",
+   "Gunjur",
+   "HAL Airport",
+   "HSR Layout",
+   "Hagadooru",
+   "Hagaduru",
+   "Hoodi",
+   "Horamavu",
+   "J.P.Nagar",
+   "K Chennasandra",
+   "K.R.Puram",
+   "K.S. Nissar Ahmed Ward",
+   "Kadugodi",
+   "Kasavanahalli",
+   "Kaveri Nagara",
+   "Kundalahalli",
+   "Marathahalli",
+   "Marathalli",
+   "Munnenkolalu",
+   "Panathur",
+   "Priyadarshini Ward",
+   "Ramamurthy Nagar",
+   "Ramamurthy Nagara",
+   "S.M Krishna Ward",
+   "Sangama Ward",
+   "Shivanasamudra Ward",
+   "T.R Shamanna Nagar",
+   "Vannarpet",
+   "Varthur",
+   "Vignana Nagar",
+   "Vijanapura",
+   "Whitefield",
+   "Yamalur"
+  ],
+  "Rajarajeshwarinagar": [
+   "Andrahalli",
+   "Bangarappa Nagara",
+   "Benniganahalli",
+   "Byadarahalli",
+   "Chikkalasandra",
+   "Chokkasandra",
+   "Chowdeshwari Nagar",
+   "Devagiri Temple Ward",
+   "Dodda Bidarakallu",
+   "Dr. Puneeth Rajkumar Ward",
+   "Freedom Fighter Ward",
+   "Ganesh Mandira Ward",
+   "Ganeshmandira Ward",
+   "Goraguntepalya",
+   "Hegganahalli",
+   "Herohalli",
+   "Jai Maruthi Nagar",
+   "Jnana Bharathi Ward",
+   "Kamalanagara",
+   "Kempegowda Layout",
+   "Kengal Hanumanthaiah West",
+   "Kengeri",
+   "Kengeri Kote ward",
+   "Kethamaranahalli",
+   "Kottegepalya",
+   "Kottigepalya",
+   "Laggere",
+   "Lakshmi Devi Nagar",
+   "Mahalakshmipuram",
+   "Mallathahalli",
+   "Nada prabhu Kempegowda Nagara",
+   "Nagadevanahalli",
+   "Nagapura",
+   "Nagasandra",
+   "Nalwadi Krishnaraja Wadiyar Ward",
+   "Nandini Layout",
+   "Nelagadaranahalli",
+   "Parvathi Nagar",
+   "Peenya",
+   "Raja Mayura Varma Ward",
+   "Rajagopala Nagar",
+   "Rajagopala Nagara",
+   "Rajarajeshwari Nagara",
+   "Rajeshwarinagar",
+   "Shakthi Ganapathi Nagara",
+   "Shankar Mutt",
+   "Shivanapalya",
+   "Shivapura",
+   "Srigandada Kaval",
+   "Srigandhanagar",
+   "Sunkadakatte",
+   "Ullal",
+   "Vinayaka Layout",
+   "Vrishabhavathi Nagar",
+   "Yeshwanthpur"
+  ],
+  "Malleshwaram": [
+   "Adi Chunchanagiri Ward",
+   "Agrahara Dasarahalli",
+   "Anubhava Nagara",
+   "Aramane Nagara",
+   "Ashoka Nagara",
+   "Attigupe",
+   "Avalahalli",
+   "Bandi Reddy Circle Ward",
+   "Bapuji Nagara",
+   "Basaveshwara Nagara",
+   "Benniganahalli",
+   "Chandra Layout",
+   "Da.Ra. Bendre Ward",
+   "Dayanand Nagara",
+   "Deepanjali Nagara",
+   "Dr Rajkumar Ward",
+   "Dr. Vishnuvardhan Ward",
+   "Gali Anjaneya Temple Ward",
+   "Gayathri Nagara",
+   "Hampi Nagar",
+   "Hanumanthanagar",
+   "Hosahalli",
+   "K.P Agrahara",
+   "Kamakshipalya",
+   "Kathriguppe",
+   "Kaveripura",
+   "Kodandarampura",
+   "Krishnadevaraya ward",
+   "Kuvempu Ward",
+   "Malleshwaram",
+   "Manjunath Nagara",
+   "Marenahalli West",
+   "Maruthi Mandira Ward",
+   "Mathikere",
+   "Moodalapalya",
+   "Muneshwara Block",
+   "N.R Colony",
+   "Nagarbhavi",
+   "Nalwadi Krishnaraja Wadiyar Ward",
+   "Nayanda Halli",
+   "Padmanabha Nagar",
+   "Pattegar Palya",
+   "Prakash Nagara",
+   "Rajajinagara",
+   "Rajamahal",
+   "Rama Mandira",
+   "Sadashiva Nagara",
+   "Sane Guruvana Halli",
+   "Sangolli Rayanna Ward",
+   "Shivanagara",
+   "Srinagar",
+   "Srinivasa Nagara",
+   "Subedarpalya",
+   "Subramanyanagara",
+   "Swamy Vivekananda Ward",
+   "T.R Shamanna Nagar",
+   "Thimmenahalli",
+   "Thyagarajnagar",
+   "Vidyapeetha",
+   "Vidyaranyanagara"
+  ],
+  "Gandhinagara": [
+   "Ashoka Pillar",
+   "Azad Nagar",
+   "BHEL Ward",
+   "Benniganahalli",
+   "Bharathi Nagar",
+   "Bhuvaneshwari Nagar",
+   "Binnypete",
+   "Chamarajpet",
+   "Cheluvadi Palya",
+   "Chickpete",
+   "Cottonpete",
+   "D.V Gundappa Ward",
+   "Dattatreya Ward",
+   "Devaraj Urs Ward",
+   "Dharmaraya Swamy Temple Ward",
+   "Dharmarayaswamy Temple Ward",
+   "Gopalpura",
+   "Halasuru",
+   "Hombegowda Nagara",
+   "IPD Salappa Ward",
+   "JJR Nagara",
+   "Jayamahal",
+   "K Kamaraj Ward",
+   "K.R Market",
+   "Kanakanapalya",
+   "Kasturbha Nagar",
+   "Nehru Nagar",
+   "Okalipuram",
+   "Old Guddadahalli",
+   "Padarayanapura",
+   "Ramaswamy Palya",
+   "Rayapuram",
+   "Sampangiram Nagar",
+   "Sampangirama Nagar",
+   "Seshadripuram",
+   "Shivajinagar",
+   "SilverJubilee Park Ward",
+   "Someshwara Nagara",
+   "Sunkenahalli",
+   "Swatantra Palya Ward",
+   "V.V Puram",
+   "Vasanth Nagar",
+   "Venkat Reddy Nagara"
+  ],
+  "Bommanahalli": [
+   "A Adugodi",
+   "Adugodi",
+   "Agara",
+   "Anjanapur",
+   "Anjanapura",
+   "Arakere",
+   "BTM Layout",
+   "Bandepalya",
+   "Basavanagudi",
+   "Begur",
+   "Bellandur",
+   "Benniganahalli",
+   "Bheereshwara Nagar",
+   "Bilekahalli",
+   "Bommanahalli",
+   "Chikka Adugodi",
+   "Devarachikkanahalli",
+   "Doresanipalya",
+   "Ejipura",
+   "Garvebavi Palya",
+   "Gottigere",
+   "HSR Layout",
+   "Harinagar",
+   "Hemmigepura",
+   "Hongasandra",
+   "Hosapalya",
+   "Hulimavu",
+   "Iblur",
+   "J.P Nagar",
+   "J.P.Nagar",
+   "Jakkasandra",
+   "Jaraganahalli",
+   "Jayanagar East",
+   "Kasavanahalli",
+   "Kengal Hanumanthaiah South",
+   "Kodi Chikkanahalli",
+   "Konanakunte",
+   "Kormangala East",
+   "Kormangala West",
+   "Kothanur",
+   "Kudlu",
+   "Lakkasandra",
+   "Madiwala",
+   "Mangammana Palya",
+   "Mangammanapalya",
+   "N.S Palya",
+   "National Games Village",
+   "New Tavarekere",
+   "Puttenahalli",
+   "Rajarajeshwari Nagar",
+   "S.G Palya",
+   "Sarvabhouma Nagar",
+   "Shakambari Nagar",
+   "Shakambarinagara",
+   "Singasandra",
+   "Sri Lakshmi Devi Ward",
+   "Subramanyapura",
+   "Uttarahalli",
+   "Vasanthapura",
+   "Vijaya Bank Layout",
+   "Vishwapriya Nagara",
+   "Viswamanava Kuvempu Ward",
+   "Yelachenahalli"
+  ],
+  "Byatarayanapura": [
+   "Aerocity",
+   "Amruthahalli",
+   "Aruna Asif Ali Ward",
+   "Banaswadi",
+   "Byatarayanapura",
+   "Doddabommasandra",
+   "Doddanna Nagar",
+   "Govindapura",
+   "HBR Layout",
+   "HRBR Layout",
+   "Hebbal",
+   "Hennur",
+   "Jakkur",
+   "Jeevanahalli",
+   "K.G.Halli",
+   "Kacharakanahalli",
+   "Kalyan Nagar",
+   "Kammanahalli",
+   "Kaval Byrasandra",
+   "Kempapura",
+   "Kodigehalli",
+   "Kogilu",
+   "Kushal Nagar",
+   "Kuvempunagara",
+   "Lingarajpura",
+   "Maruthi Seva Nagara",
+   "Nagavara",
+   "Periyar Nagar",
+   "Pulakeshi Nagar",
+   "R.T Nagar",
+   "RAJIV GANDHI NAGAR",
+   "S.K Garden",
+   "Sagayapuram",
+   "Samadhana Nagar",
+   "Sampigehalli",
+   "Shakthi Nagar",
+   "Shampura",
+   "Singapura",
+   "Subbayanapalya",
+   "Thanisandra",
+   "Thindlu",
+   "Varalakshmi Nagar",
+   "Venkateshpuram",
+   "Vidyaranyapura",
+   "Vishwanatha Nagenahalli"
+  ],
+  "Dasarahalli": [
+   "Bagalagunte",
+   "Chokkasandra",
+   "Dodda Bidarkallu",
+   "Hegganahalli",
+   "Herohalli",
+   "Kempapura",
+   "Kottigepalya",
+   "Mallasandra",
+   "Manjunatha Nagar",
+   "Peenya Industrial Area",
+   "Rajagopala Nagar",
+   "Rajarajeshwari Nagar",
+   "Shettyhalli",
+   "T-Dasarahalli"
+  ],
+  "K.R. PURA": [
+   "A Narayanapura",
+   "Anandapura",
+   "Babusab Palya",
+   "Banaswadi",
+   "Basavanapura",
+   "Benniganahalli",
+   "Bhattarahalli",
+   "Chellakere",
+   "Cottonpete",
+   "Devasandra",
+   "Dooravaninagar",
+   "HBR Layout",
+   "Horamavu",
+   "Hoysala Nagara East",
+   "Jagadish Nagar",
+   "Jnanabharathi Ward",
+   "K Chennasandra",
+   "K Narayanapura",
+   "K.R Pura",
+   "K.S. Nissar Ahmed Ward",
+   "Kalkere",
+   "Kotthur",
+   "Krishnanagar",
+   "L.B Shastri Nagar",
+   "Mahadevapura",
+   "Rajarajeshwari Temple ward",
+   "Ramamurthy Nagara",
+   "Sangama Ward",
+   "Uday Nagar",
+   "Vibhootipura",
+   "Vignana Nagar",
+   "Vignananagara",
+   "Vijinapura"
+  ],
+  "BBMP HO": [
+   "Benniganahalli",
+   "HAL Airport",
+   "Jagadish Nagar",
+   "Kasavanahalli",
+   "Maruthi Mandira Ward",
+   "NON Ward"
+  ],
+  "": [
+   "A.Narayanapura",
+   "Adugodi",
+   "Agrahara Dasarahalli",
+   "Anjanapur",
+   "Arakere",
+   "Aramane Nagar",
+   "Attiguppe",
+   "Azad Nagar",
+   "BTM Layout",
+   "Bagalagunte",
+   "Banashankari Temple Ward",
+   "Banaswadi",
+   "Bapuji Nagar",
+   "Basavanapura",
+   "Basaveshwara Nagar",
+   "Begur",
+   "Bellandur",
+   "Benniganahalli",
+   "Bharathi Nagar",
+   "Bilekahalli",
+   "Bommanahalli",
+   "Byatarayanapura",
+   "Byrasandra",
+   "C.V.Raman Nagar",
+   "Chamrajpet",
+   "Chikkalasandra",
+   "Chikpete",
+   "Chokkasandra",
+   "Chowdeshwari Ward",
+   "Cottonpet",
+   "Deepanjali Nagar",
+   "Dharmarayaswamy Temple Ward",
+   "Dodda Bidarkallu",
+   "Doddabommasandra",
+   "Doddanekkundi",
+   "Domlur",
+   "Dr.Rajkumar Ward",
+   "Gali Anjaneya Swamy Temple Ward",
+   "Gandhi Nagar",
+   "Ganeshmandira Ward",
+   "Gangenahalli",
+   "Garudacharpalya",
+   "Gayathri Nagar",
+   "Giri Nagar",
+   "Gottigere",
+   "Govindraja Nagara",
+   "Gurappanapalya",
+   "H.M.T",
+   "HAL Airport",
+   "HBR Layout",
+   "HSR Layout",
+   "Hagadooru",
+   "Hampi Nagar",
+   "Hebbal",
+   "Hegganahalli",
+   "Hemmigepura",
+   "Herohalli",
+   "Hombegowda Nagar",
+   "Hongasandra",
+   "Hoodi",
+   "Horamavu",
+   "Hosahalli",
+   "Hosakerehalli",
+   "J.P.Nagar",
+   "Jakkasandra",
+   "Jakkur",
+   "Jalahalli",
+   "Jayamahal",
+   "Jayangar",
+   "Jeevanbhima Nagar",
+   "Jnanabharathi Ward",
+   "Jogupalya",
+   "K.R.Puram",
+   "Kacharakanahalli",
+   "Kadugodi",
+   "Kammanahalli",
+   "Katriguppe",
+   "Kavalbyrasandra",
+   "Kaveripura",
+   "Kengeri",
+   "Kodigehalli",
+   "Konanakunte",
+   "Konena Agrahara",
+   "Koramangala",
+   "Kottigepalya",
+   "Kumaraswamy Layout",
+   "Kushal Nagar",
+   "Kuvempu Nagar",
+   "Laggere",
+   "Lingarajapuram",
+   "Madiwala",
+   "Mahalakshmipuram",
+   "Malleshwaram",
+   "Mangammanapalya",
+   "Manorayanapalya",
+   "Marappana Palya",
+   "Marathalli",
+   "Marenahalli",
+   "Maruthi Mandira Ward",
+   "Maruthi Seva Nagar",
+   "Mathikere",
+   "Nagapura",
+   "Nagarabhavi",
+   "Nagavara",
+   "Nandini Layout",
+   "Nayandanahalli",
+   "Newthippasandra",
+   "Okalipuram",
+   "Padmanabha Nagar",
+   "Pattabhiram Nagar",
+   "Peenya Industrial Area",
+   "Puttenahalli",
+   "Radhakrishna Temple",
+   "Rajagopala Nagar",
+   "Rajaji Nagar",
+   "Rajarajeshwari Nagar",
+   "Ramamurthy Nagar",
+   "Ramaswamy Palya",
+   "Rayapuram",
+   "Sampangiram Nagar",
+   "Sanjay Nagar",
+   "Sarakki",
+   "Sarvagna Nagar",
+   "Shakambari Nagar",
+   "Shankaramata",
+   "Shanthala Nagar",
+   "Shanthi Nagar",
+   "Shettyhalli",
+   "Shivaji Nagar",
+   "Singasandra",
+   "Someshwara",
+   "Sri Rammandira",
+   "Subedarapalya",
+   "Sudduguntepalya",
+   "Sunkenahalli",
+   "T-Dasarahalli",
+   "Thanisandra",
+   "Ullalu",
+   "Uttarahalli",
+   "Vannarpet",
+   "Varthur",
+   "Vasanth Nagar",
+   "Vasanthapura",
+   "Vidyapeetha",
+   "Vidyaranyapura",
+   "Vignana Nagar",
+   "Vijanapura",
+   "Vishwanathnagenahalli",
+   "Visvesvarapuram",
+   "Yadiyuru",
+   "Yelachenahalli",
+   "Yelahanka old Satellite Town"
+  ]
+ },
+ "modes": [
+  [
+   "Sahaaya Helpline",
+   417255
+  ],
+  [
+   "Nammabengaluru App",
+   412540
+  ],
+  [
+   "BBMP-UDP",
+   155067
+  ],
+  [
+   "Whatsapp",
+   85034
+  ],
+  [
+   "BSWML Control Room",
+   47772
+  ],
+  [
+   "E khata helpdesk",
+   22670
+  ],
+  [
+   "LMS&PMS",
+   15176
+  ],
+  [
+   "BBMP AI",
+   14288
+  ],
+  [
+   "BSWML",
+   12556
+  ],
+  [
+   "Smart City Mobile App",
+   10012
+  ],
+  [
+   "Social Network",
+   5572
+  ],
+  [
+   "Smart City Portal",
+   4871
+  ],
+  [
+   "CMO Office",
+   4413
+  ],
+  [
+   "Newspaper",
+   3741
+  ],
+  [
+   "Swachhata-MoUD",
+   3230
+  ],
+  [
+   "Yelahanka control room",
+   3214
+  ],
+  [
+   "BBMP Website",
+   2411
+  ],
+  [
+   "North Phone in program",
+   1876
+  ],
+  [
+   "North Control Room",
+   1672
+  ],
+  [
+   "Mahadevapura control room",
+   1111
+  ],
+  [
+   "Special Commissioner Revenue",
+   926
+  ],
+  [
+   "GBA Minister Office",
+   894
+  ],
+  [
+   "Sahaaya App",
+   818
+  ],
+  [
+   "",
+   587
+  ],
+  [
+   "Chatbot",
+   552
+  ],
+  [
+   "e-Janaspandhana",
+   490
+  ],
+  [
+   "Email",
+   442
+  ],
+  [
+   "Traffic Surveillance",
+   287
+  ],
+  [
+   "West control room",
+   270
+  ],
+  [
+   "-Select-",
+   224
+  ],
+  [
+   "CC EMail",
+   194
+  ],
+  [
+   "GBA HEAD OFFICE",
+   193
+  ],
+  [
+   "South Control number",
+   156
+  ],
+  [
+   "Commissioner letter",
+   124
+  ],
+  [
+   "RR Nagar control room",
+   91
+  ],
+  [
+   "East control room",
+   86
+  ],
+  [
+   "Visual media",
+   47
+  ],
+  [
+   "Bommanahalli Control room",
+   10
+  ],
+  [
+   "IndiraCanteen App",
+   10
+  ],
+  [
+   "Mayor",
+   7
+  ],
+  [
+   "Dasarahalli Control room",
+   1
+  ]
+ ],
+ "statuses": [
+  [
+   "Closed",
+   1118036
+  ],
+  [
+   "Registered",
+   56494
+  ],
+  [
+   "Non Relevant",
+   26929
+  ],
+  [
+   "Rejected",
+   16803
+  ],
+  [
+   "Resolved",
+   6953
+  ],
+  [
+   "ReOpen",
+   4020
+  ],
+  [
+   "In Progress",
+   1076
+  ],
+  [
+   "Long Term Solution",
+   522
+  ],
+  [
+   "",
+   57
+  ]
+ ],
+ "ratings": [
+  [
+   "",
+   1190790
+  ],
+  [
+   "5",
+   23062
+  ],
+  [
+   "1",
+   15152
+  ],
+  [
+   "2",
+   674
+  ],
+  [
+   "4",
+   624
+  ],
+  [
+   "3",
+   588
+  ]
+ ],
+ "designations": [
+  [
+   "AE",
+   520852
+  ],
+  [
+   "JHI",
+   206114
+  ],
+  [
+   "Marshal",
+   156416
+  ],
+  [
+   "JE",
+   115885
+  ],
+  [
+   "DYRFO",
+   52446
+  ],
+  [
+   "VI",
+   49557
+  ],
+  [
+   "SHI",
+   41281
+  ],
+  [
+   "ARO",
+   38604
+  ],
+  [
+   "Customer Support Representative",
+   12006
+  ],
+  [
+   "HS",
+   5912
+  ],
+  [
+   "ADTP",
+   5098
+  ],
+  [
+   "RFO",
+   4078
+  ],
+  [
+   "Nodel Officer",
+   3980
+  ],
+  [
+   "AEE",
+   3926
+  ],
+  [
+   "HIO",
+   3408
+  ],
+  [
+   "CHO",
+   2035
+  ],
+  [
+   "ADAH",
+   2006
+  ],
+  [
+   "RI",
+   1961
+  ],
+  [
+   "RO",
+   1153
+  ],
+  [
+   "JC",
+   530
+  ],
+  [
+   "System Admin",
+   356
+  ],
+  [
+   "Medical officer",
+   341
+  ],
+  [
+   "MOH",
+   287
+  ],
+  [
+   "SE",
+   259
+  ],
+  [
+   "DCF",
+   215
+  ]
+ ]
+}

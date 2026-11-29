@@ -1,0 +1,39 @@
+{
+  "note": "Demo accounts for the prototype. Their shared password is in README.md (Officer sign-in). Turn them off with OFFICER_DEMO=off and add real ones with npm run officer:add. Ward numbers are from the BBMP 198-ward list.",
+  "officers": [
+    {
+      "id": "ward45",
+      "name": "Demo officer, Malleshwaram",
+      "designation": "Assistant Engineer",
+      "ward": "Malleshwaram",
+      "wardNo": "45",
+      "demo": true,
+      "passwordHash": "scrypt$34a81c5a79a4828b325e40fad5a61fad$6043932d42568c41954edba4c5509b7e3fa9449aa9a3c80c5b69e1b1b5f5b51a"
+    },
+    {
+      "id": "ward99",
+      "name": "Demo officer, Rajaji Nagar",
+      "designation": "Assistant Engineer",
+      "ward": "Rajaji Nagar",
+      "wardNo": "99",
+      "demo": true,
+      "passwordHash": "scrypt$312f45d564471eb68eec5ea815b73d54$88e6bf63bee82633868a67029416bcf3bc890172220d0c05dd62366d7b81e761"
+    },
+    {
+      "id": "west-zone",
+      "name": "Demo officer, West zone",
+      "designation": "Executive Engineer",
+      "zone": "West",
+      "demo": true,
+      "passwordHash": "scrypt$afbaacafcba455a6dc160566eb1c5e57$d31a00fb4533465a8c0255d6dd76c77641d9591dd85015ea020ec33f6725c0bc"
+    },
+    {
+      "id": "supervisor",
+      "name": "Demo supervisor, all areas",
+      "designation": "Grievance cell",
+      "all": true,
+      "demo": true,
+      "passwordHash": "scrypt$dae5eefb0bc5fd968bfb218351e3842e$09f75c1ec9d4bc1df9d513a71b0dfc746c48341a476fd7e92ee32fc3cb2ac6bb"
+    }
+  ]
+}
