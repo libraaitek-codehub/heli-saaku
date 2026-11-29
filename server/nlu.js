@@ -184,6 +184,12 @@ export function detectHarm(text) {
 }
 
 // A clear "no one was hurt" answer (and no harm word in the same sentence).
+// Phrases that clearly say nobody was hurt, so they count even when we did
+// not ask ("big pothole, two weeks, nobody hurt"). Plain "not happened" words
+// ("safai nahi hui") are left out: they are about other things too.
+const NOBODY_HURT = ['nobody hurt', 'nobody was hurt', 'nobody got hurt', 'nobody injured', 'nobody is hurt', 'no one hurt', 'no one was hurt', 'no one got hurt', 'no one injured', 'no one is hurt', 'noone hurt', 'no accident', 'no injur', 'not hurt', 'none hurt', 'kisi ko chot nahi', 'kisi ko kuch nahi hua', 'ghayal nahi', 'chot nahi', 'accident nahi', 'accident illa', 'accident aagilla', 'pettagilla', 'pettu aagilla', 'yaarigu pettu', 'yarigu pettu', 'ಯಾರಿಗೂ ಪೆಟ್ಟ', 'ಅಪಘಾತ ಆಗಿಲ್ಲ', 'किसी को चोट नहीं', 'कोई घायल नहीं', 'दुर्घटना नहीं', 'யாருக்கும் காயம்', 'விபத்து இல்லை', 'காயம் இல்லை', 'yaarukkum kaayam']
+export const saysNobodyHurt = (text) => has(norm(text), NOBODY_HURT);
+
 export function detectNoHarm(text) {
   const t = norm(text);
   return (has(t, NO_HARM) || has(t, NEGATED_HARM)) && !detectHarm(text);

@@ -180,3 +180,11 @@ test('"no one hurt" is not harm, in four languages; a real accident still is', (
   assert.equal(detectHarm('light illa, bike accident aaytu').kind, 'accident');
   assert.equal(detectHarm('one person got hurt').kind, 'injury');
 });
+
+test('"nobody hurt" said up front is not asked again; "safai nahi hui" is not about harm', async () => {
+  const { saysNobodyHurt } = await import('../server/nlu.js');
+  assert.ok(saysNobodyHurt('big pothole, two weeks, nobody hurt'));
+  assert.ok(saysNobodyHurt('ಯಾರಿಗೂ ಪೆಟ್ಟಾಗಿಲ್ಲ'));
+  assert.ok(!saysNobodyHurt('safai nahi hui do hafte se'), 'plain "not happened" is about other things');
+  assert.ok(!saysNobodyHurt('nobody came, but a bike fell and he got hurt'), 'real harm wins');
+});

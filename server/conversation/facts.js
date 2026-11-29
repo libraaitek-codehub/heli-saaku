@@ -9,7 +9,7 @@
 // each such rule below exists because a real test caught the AI wrong.
 import { ISSUES } from '../catalog.js';
 import { pick } from '../i18n.js';
-import { detectHarm, detectSince, detectSize, subcategoryFor } from '../nlu.js';
+import { detectHarm, detectSince, detectSize, saysNobodyHurt, subcategoryFor } from '../nlu.js';
 import { LANDMARKS, locationFromLandmark, matchPlace } from '../places.js';
 import { applyEdit } from '../form.js';
 
@@ -46,6 +46,8 @@ export function absorbFacts(d, text, h = null) {
   if (!d.harm) {
     const hh = h?.harm && h.harm.kind !== 'none' ? h.harm : detectHarm(text);
     if (hh) { d.harm = hh; d.evidence.harm = text; }
+    // "Nobody hurt" said without being asked is an answer too.
+    else if (h?.harm?.kind === 'none' || saysNobodyHurt(text)) { d.harm = { kind: 'none' }; d.evidence.harm = text; }
   }
   if (!d.size && d.issue === 'pothole') { const z = h?.size || detectSize(text); if (z) d.size = z; }
 }
