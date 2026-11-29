@@ -6,6 +6,10 @@ Heli Saaku is a voice-first complaint assistant for Indian cities, piloted for B
 
 > **Status:** working prototype for the *Build for Bharat* hackathon (Round 2, Nov 2026). It runs with **no API keys**; keys only add better voice and understanding.
 
+> **Try it in a minute:** `docker compose up`, then
+> - **Citizen:** open http://localhost:3000/report and speak (or type) a problem.
+> - **Officer:** open http://localhost:3000/officer and sign in as `ward45` (Malleshwaram), `ward99` (Rajaji Nagar), `west-zone` or `supervisor`, all with the demo password **`heli-saaku-demo`**. Each officer sees only their own area. [More below](#officer-sign-in).
+
 ---
 
 ## Contents
