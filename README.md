@@ -88,7 +88,9 @@ No keys are needed. The app starts with ten sample complaints in two pilot wards
 
 ### Officer sign-in
 
-The officer dashboard is not linked from the citizen pages (only a small *Staff sign-in* link in the home page footer), and every officer API needs a sign-in. Each officer sees **only the complaints in their own area**, on a map (OpenStreetMap) and in a list.
+The officer dashboard is not linked from the citizen pages (only a small *Staff sign-in* link in the home page footer), and every officer API needs a sign-in. Each officer sees **only the complaints in their own area**, on a map (OpenStreetMap) and in a list. Beside them, **Your area at a glance**: what needs attention now (danger, serious but not started, no update for 7 days), open complaints by problem, hotspots, and this week's numbers; one click opens any of them. The government forms open in small sections ("3 of 5 filled"), each with its own Copy button.
+
+**Table: all complaints** (the switch above the map) shows every complaint in the officer's area, solved or not: number, problem, place, ward, when reported, how many people, seriousness, status, **who it is assigned to** and the last update. Search, filter (status, problem, assigned to me), sort by any column, and download it as CSV. **View** opens the complete complaint in a side panel. Each complaint belongs by default to the officer for its place (ward, then zone, then supervisor); any officer covering the place can reassign it, and the history records who did. Citizens never see the assignment.
 
 Demo accounts (all share the demo password **`heli-saaku-demo`**):
 
@@ -253,6 +255,7 @@ If a cloud service fails, the app falls back (Wispr → Sarvam → phone) and th
 | `GET /api/complaints/:id` · `/api/my-complaints?phone=` | A complaint's status, a citizen's complaints |
 | `POST /api/officer/login` · `POST /api/officer/logout` · `GET /api/officer/me` | Officer sign-in (cookie) |
 | `GET /api/officer/complaints` · `GET /api/officer/complaints/:id/forms` · `POST /api/officer/complaints/:id/status` | Signed in: the officer's own area only (403 outside it) |
+| `GET /api/officer/complaints/:id/team` · `POST …/assign` | The officers who cover the place; assign to one of them (logged in the history) |
 | `GET /api/officer/complaints/:id/assessment` · `POST …/phone` · `POST …/note` | Assessment (rules, or AI with `?refresh=1` to ask again); the number to call (logged); a note and call outcome |
 | `GET /api/events` | Live updates (server-sent events): signed-in officers get their area; `?ids=` gives a citizen their own complaints |
 | `GET /api/stats` | Counts for the home page |
@@ -282,11 +285,11 @@ server/          Node server (no framework)
 public/          the browser side (plain JS modules, no build)
   index.html · app.html · officer.html · terms.html · embed-demo.html
   app.js + js/     core · voice · talk · review · track · personas
-  officer.js · officer.css · js/officer-map.js · js/officer-detail.js · js/officer-verify.js · js/officer-util.js
+  officer.js · officer.css · js/officer-map.js · js/officer-detail.js · js/officer-verify.js · js/officer-overview.js · js/officer-table.js · js/officer-util.js
                    officer dashboard, map, one complaint, assessment and verification
   i18n/            page language: ui.js + strings in 4 languages
   vad.js · audio.js · embed.js · org.js · theme.js · styles.css
-test/            59 tests (node --test), no network or keys needed
+test/            61 tests (node --test), no network or keys needed
 data/            Sahaaya categories and counts (ODbL), demo officer accounts
 scripts/         add-officer.js
 docs/            plan, architecture, government forms, research notes
@@ -300,7 +303,7 @@ Every code file is under 400 lines (the largest is about 290) and starts with a 
 npm test
 ```
 
-59 tests, with AI and speech faked, so they run offline with no keys. They cover:
+61 tests, with AI and speech faked, so they run offline with no keys. They cover:
 - the Kannada, Tamil and Hindi conversations;
 - the danger check;
 - duplicate merging, and spoken and typed edits;

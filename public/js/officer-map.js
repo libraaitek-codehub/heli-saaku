@@ -34,7 +34,8 @@ export async function initMap(el, note) {
     el.innerHTML = '<p class="muted" style="padding:16px">The map needs an internet connection. The list below has every complaint.</p>';
     return false;
   }
-  map = L.map(el, { scrollWheelZoom: false, zoomControl: true }).setView([13.0, 77.565], 14);
+  // Mouse wheel and trackpad zoom the map; pinch on phones.
+  map = L.map(el, { scrollWheelZoom: true, zoomSnap: 0.5, zoomDelta: 0.5, wheelPxPerZoomLevel: 180, zoomControl: true }).setView([13.0, 77.565], 14);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',

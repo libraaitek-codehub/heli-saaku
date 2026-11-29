@@ -18,6 +18,10 @@ const COOKIE = 'hs_officer';
 const SESSION_MS = 8 * 3600 * 1000; // one working day
 const MAX_FAILS = 5; // per officer ID and per address, in 15 minutes
 const FAIL_WINDOW_MS = 15 * 60 * 1000;
+// The demo accounts' shared password (data/officers.json, "demo": true). It is
+// public (README, and the sign-in page while demo accounts are on), so judges
+// can try the dashboard; OFFICER_DEMO=off removes those accounts.
+export const DEMO_PASSWORD = 'heli-saaku-demo';
 
 // A scrypt hash with a random salt, stored as "scrypt$salt$hash". Slow on
 // purpose, so a stolen file cannot be guessed quickly.
@@ -48,6 +52,17 @@ export function loadOfficers(file = process.env.OFFICERS_FILE || DEFAULT_OFFICER
 
 // What the officer may see: a public description, never the hash.
 export const officerView = (o) => ({ id: o.id, name: o.name, designation: o.designation, ward: o.ward || null, wardNo: o.wardNo || null, zone: o.zone || null, all: Boolean(o.all) });
+
+// Who owns a complaint when nobody has assigned it: the ward's officer, else
+// the zone's, else a supervisor. `team` is auth.team(). Returns an officer
+// view with `auto: true`, or null when no account covers it.
+export function defaultOwner(c, team) {
+  const can = team.filter((t) => canSee(t._o, c));
+  const pickOne = can.find((t) => t._o.ward) || can.find((t) => t._o.zone) || can.find((t) => t._o.all);
+  if (!pickOne) return null;
+  const { _o, ...view } = pickOne;
+  return { ...view, auto: true };
+}
 
 // May officer `o` see complaint `c`? Ward officers: their ward only. Zone
 // officers: their zone, plus Bengaluru places not yet matched to a ward
@@ -88,7 +103,8 @@ export function createAuth({ officers = loadOfficers() } = {}) {
       if (blocked(keys)) throw Object.assign(new Error('Too many tries. Wait 15 minutes and try again.'), { status: 429 });
       const o = officers.find((x) => x.id.toLowerCase() === key);
       // Check a hash even for unknown IDs, so timing does not reveal which IDs exist.
-      const ok = checkPassword(password, o?.passwordHash || hashPassword('x', '00'));
+      // Spaces before or after (a phone keyboard, a copy-paste) are not part of it.
+      const ok = checkPassword(String(password || '').trim(), o?.passwordHash || hashPassword('x', '00'));
       if (!o || !ok) { fail(keys); throw Object.assign(new Error('Officer ID or password is wrong'), { status: 401 }); }
       const token = randomBytes(32).toString('hex');
       sessions.set(token, { id: o.id, until: Date.now() + SESSION_MS });
@@ -98,6 +114,15 @@ export function createAuth({ officers = loadOfficers() } = {}) {
       const t = tokenOf(req);
       if (t) sessions.delete(t);
       return cookie('', 0);
+    },
+    // Every officer account (public descriptions only), for assigning work.
+    team() {
+      return officers.map((o) => ({ ...officerView(o), _o: o }));
+    },
+    // The demo accounts, for the hint on the sign-in page; empty when off.
+    demo() {
+      const ids = officers.filter((o) => o.demo).map((o) => ({ id: o.id, name: o.name }));
+      return ids.length ? { accounts: ids, password: DEMO_PASSWORD } : { accounts: [] };
     },
     // The signed-in officer for this request, or null.
     officer(req) {

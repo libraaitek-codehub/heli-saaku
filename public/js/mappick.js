@@ -52,7 +52,7 @@ export async function pickOnMap(center = { lat: 12.9716, lng: 77.5946, zoom: 13 
       <div class="mappick-bar"><button class="secondary" type="button" data-cancel>${esc(t('cancel'))}</button><button class="primary" type="button" data-use>${esc(t('useThisPlace'))}</button></div>`;
     document.body.append(wrap);
     const $ = (sel) => wrap.querySelector(sel);
-    const map = L.map($('.mappick-map'), { zoomControl: true }).setView([center.lat, center.lng], center.zoom || 13);
+    const map = L.map($('.mappick-map'), { zoomControl: true, zoomSnap: 0.5, zoomDelta: 0.5, wheelPxPerZoomLevel: 180 }).setView([center.lat, center.lng], center.zoom || 13);
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
 
     // ---- the live location: a blue dot that follows the person

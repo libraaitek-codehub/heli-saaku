@@ -29,11 +29,16 @@
     <p class="muted">For ward officers and staff only. You see the complaints in your own ward.</p>
     <form id="signin-form" autocomplete="on">
       <label>Officer ID<input id="o-id" name="username" autocomplete="username" required maxlength="60" spellcheck="false" autocapitalize="none"></label>
-      <label>Password<input id="o-pw" name="password" type="password" autocomplete="current-password" required maxlength="200"></label>
+      <label>Password<input id="o-pw" name="password" type="password" autocomplete="current-password" required maxlength="200" autocapitalize="none" spellcheck="false"></label>
+      <label class="showpw"><input type="checkbox" id="o-show"> Show password</label>
       <p class="notice hidden" id="signin-err" role="alert"></p>
       <button class="primary" type="submit" id="signin-btn">Sign in</button>
     </form>
-    <p class="faint small">Prototype: demo accounts (one per pilot ward, one for the zone, one supervisor) are listed in the README. Citizens report at <a href="/report">/report</a>.</p>
+    <div class="demo-hint hidden" id="demo-hint">
+      <p class="small"><b>Demo accounts</b> (prototype): password <code id="demo-pw"></code></p>
+      <div class="demo-ids" id="demo-ids"></div>
+    </div>
+    <p class="faint small">Citizens report at <a href="/report">/report</a>.</p>
   </section>
 
   <!-- Dashboard: only after sign-in -->
@@ -48,17 +53,31 @@
       <div class="glass stat"><span class="lbl">Reports merged</span><b id="st-merged">0</b></div>
       <div class="glass stat"><span class="lbl">Resolved</span><b id="st-done">0</b></div>
     </div>
+    <div class="viewswitch" role="tablist" aria-label="How to show the complaints">
+      <button class="pill" type="button" role="tab" data-view-mode="map" aria-selected="true">Map &amp; list</button>
+      <button class="pill" type="button" role="tab" data-view-mode="table" aria-selected="false">Table: all complaints</button>
+    </div>
+    <section class="glass tableview hidden" id="tableview" aria-label="All complaints"></section>
     <section class="glass mapbox" aria-label="Map of complaints">
       <div id="map" role="application" aria-label="Map: tap a dot to open the complaint"></div>
       <div class="maplegend"><span><i class="mk urgent"></i>Urgent</span><span><i class="mk open"></i>Open</span><span><i class="mk done"></i>Resolved</span><span class="faint" id="map-note"></span></div>
     </section>
     <div class="cols">
-      <section aria-label="Complaints">
+      <section class="listcol" aria-label="Complaints">
         <div class="filters" id="filters"></div>
         <div id="list"></div>
       </section>
       <section class="glass detail" id="detail" aria-live="polite"><p class="muted">Choose a complaint.</p></section>
+      <aside class="glass overview" id="overview" aria-label="Your area at a glance"></aside>
     </div>
+  </div>
+</div>
+<!-- The complete complaint, opened from the table -->
+<div class="drawer hidden" id="drawer" role="dialog" aria-modal="true" aria-label="Complaint details">
+  <div class="drawer-back" data-close-drawer></div>
+  <div class="drawer-panel glass">
+    <div class="drawer-head"><span class="lbl">Complaint details</span><button class="pill" type="button" data-close-drawer>Close ✕</button></div>
+    <section class="detail drawer-body" id="drawer-body"></section>
   </div>
 </div>
 <script type="module" src="/officer.js"></script>

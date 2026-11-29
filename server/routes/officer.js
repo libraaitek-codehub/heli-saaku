@@ -7,7 +7,8 @@
 //   - reveal the number to call the citizen and verify the report
 //   - write a note after the call, with an outcome (verified, not genuine, no response)
 //   - close a complaint with a reason (fixed, citizen not responding, not genuine…)
-import { canSee, officerView } from '../auth.js';
+//   - assign it to an officer who covers that place (by default: the ward's officer)
+import { canSee, officerView, defaultOwner } from '../auth.js';
 import { formsFor, maskPhone } from '../form.js';
 import { regionFor } from '../regions.js';
 import { need, clip } from '../http.js';
@@ -50,13 +51,15 @@ export function officerRoutes({ store, auth, photoDir }) {
 
   return [
     ['POST', /^\/api\/officer\/login$/, (body, _, __, req) => auth.login(clip(body.id, 60), clip(body.password, 200), req.socket.remoteAddress)],
+    ['GET', /^\/api\/officer\/demo$/, () => auth.demo()],
     ['POST', /^\/api\/officer\/logout$/, (_, __, ___, req) => ({ ok: true, setCookie: auth.logout(req) })],
     ['GET', /^\/api\/officer\/me$/, (_, __, ___, req) => ({ officer: officerView(officerOf(req)) })],
 
     ['GET', /^\/api\/officer\/complaints$/, (_, __, ___, req) => {
       const o = officerOf(req);
       // Each with the instant rules assessment, so the list can show how serious it is.
-      return { items: store.officerList().filter((c) => canSee(o, c)).map((c) => ({ ...masked(c), rules: rulesAssessment(c) })), closeReasons: CLOSE_REASONS };
+      const team = auth.team();
+      return { items: store.officerList().filter((c) => canSee(o, c)).map((c) => ({ ...masked(c), rules: rulesAssessment(c), owner: c.assignedTo || defaultOwner(c, team) })), closeReasons: CLOSE_REASONS };
     }],
 
     ['GET', /^\/api\/officer\/complaints\/(HS-\d+)\/forms$/, (_, [, id], __, req) => {
@@ -97,6 +100,22 @@ export function officerRoutes({ store, auth, photoDir }) {
       const numbers = c.reporters.filter((r) => r.phone).map((r) => ({ name: r.name || 'Name not given', phone: r.phone }));
       store.logAccess(id, { at: new Date().toISOString(), officer: o.id, action: 'viewed phone numbers' });
       return { numbers };
+    }],
+
+    // The officers this complaint can be given to: everyone who covers its place.
+    ['GET', /^\/api\/officer\/complaints\/(HS-\d+)\/team$/, (_, [, id], __, req) => {
+      const c = inMyArea(req, id);
+      return { officers: auth.team().filter((t) => canSee(t._o, c)).map(({ _o, ...v }) => v) };
+    }],
+
+    // Assign it. Only to an officer who may see it; recorded in the history.
+    ['POST', /^\/api\/officer\/complaints\/(HS-\d+)\/assign$/, (body, [, id], __, req) => {
+      const o = officerOf(req);
+      const c = inMyArea(req, id);
+      const to = need(auth.team().find((t) => t.id === body.to), 400, 'Unknown officer');
+      need(canSee(to._o, c), 400, 'That officer does not cover this place');
+      const { _o, ...view } = to;
+      return masked(store.assign(id, view, o));
     }],
 
     // A note after checking: what the officer found, and the call's outcome.

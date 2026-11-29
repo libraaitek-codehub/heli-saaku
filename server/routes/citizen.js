@@ -14,10 +14,11 @@ import { searchPlaces, placeFromPoint } from '../geocode.js';
 const OPEN = new Set(['Registered', 'In Progress', 'ReOpen']);
 
 // What a citizen may see: no reporters' details, and none of the officer's
-// internal notes, assessment, verification or access log.
+// internal notes, assessment, verification, assignment or access log (and no
+// internal history lines, such as "Assigned to …").
 export function publicView(c) {
-  const { reporters, phone, notes, audit, assessment, verification, ...rest } = c;
-  return { ...rest, count: c.count };
+  const { reporters, phone, notes, audit, assessment, verification, assignedTo, ...rest } = c;
+  return { ...rest, history: (c.history || []).filter((h) => !h.internal), count: c.count };
 }
 
 // The routes, as [method, path pattern, handler]. Each handler gets

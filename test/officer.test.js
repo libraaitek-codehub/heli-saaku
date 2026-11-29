@@ -94,3 +94,48 @@ test('assessment, call, notes and closing, all internal to officers', async () =
     for (const k of ['notes', 'audit', 'assessment', 'verification', 'reporters', 'phone']) assert.equal(citizen[k], undefined, `the citizen does not see ${k}`);
   });
 });
+
+test('sign-in forgives spaces around the password; the demo list shows only while demo accounts are on', async () => {
+  const { createAuth, DEMO_PASSWORD } = await import('../server/auth.js');
+  const officers = [{ id: 'ward45', name: 'Demo officer', ward: 'Malleshwaram', demo: true, passwordHash: hashPassword(DEMO_PASSWORD) }];
+  const auth = createAuth({ officers });
+  assert.equal(auth.login(' Ward45 ', ` ${DEMO_PASSWORD} `, 'a').officer.id, 'ward45', 'phone keyboards add spaces and capitals to the ID');
+  assert.throws(() => auth.login('ward45', DEMO_PASSWORD.toUpperCase(), 'b'), /wrong/, 'the password itself is still exact');
+  assert.deepEqual(auth.demo(), { accounts: [{ id: 'ward45', name: 'Demo officer' }], password: DEMO_PASSWORD });
+  assert.deepEqual(createAuth({ officers: [{ ...officers[0], demo: false }] }).demo(), { accounts: [] }, 'real accounts are never listed');
+});
+
+test('assigning: the ward officer owns it by default; reassigning is logged and hidden from the citizen', async () => {
+  const officers = [
+    { id: 'ward45', name: 'AE Malleshwaram', ward: 'Malleshwaram', passwordHash: hashPassword('pw-ward45') },
+    { id: 'ward99', name: 'AE Rajaji Nagar', ward: 'Rajaji Nagar', passwordHash: hashPassword('pw-ward99') },
+    { id: 'boss', name: 'Supervisor', all: true, passwordHash: hashPassword('pw-boss') },
+  ];
+  const { server } = createApp({ dataDir: null, officers });
+  await new Promise((r) => server.listen(0, r));
+  const base = `http://127.0.0.1:${server.address().port}`;
+  const call = async (method, path, body, cookie = '') => {
+    const res = await fetch(base + path, { method, headers: { 'Content-Type': 'application/json', cookie }, body: body ? JSON.stringify(body) : undefined });
+    return { status: res.status, body: await res.json() };
+  };
+  try {
+    const login = await fetch(`${base}/api/officer/login`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: 'ward45', password: 'pw-ward45' }) });
+    const ward = login.headers.get('set-cookie').split(';')[0];
+    const list = await call('GET', '/api/officer/complaints', null, ward);
+    const c = list.body.items[0];
+    assert.equal(c.owner.id, 'ward45', 'the ward officer owns it by default');
+    assert.equal(c.owner.auto, true);
+    const team = await call('GET', `/api/officer/complaints/${c.id}/team`, null, ward);
+    assert.deepEqual(team.body.officers.map((o) => o.id).sort(), ['boss', 'ward45'], 'only officers who cover the place');
+    const bad = await call('POST', `/api/officer/complaints/${c.id}/assign`, { to: 'ward99' }, ward);
+    assert.equal(bad.status, 400, 'not to an officer of another ward');
+    const ok = await call('POST', `/api/officer/complaints/${c.id}/assign`, { to: 'boss' }, ward);
+    assert.equal(ok.body.assignedTo.id, 'boss');
+    assert.match(ok.body.history.at(-1).note, /Assigned to Supervisor by AE Malleshwaram/);
+    const pub = await call('GET', `/api/complaints/${c.id}`);
+    assert.equal(pub.body.assignedTo, undefined, 'the citizen never sees who it is assigned to');
+    assert.ok(!pub.body.history.some((h) => /Assigned/.test(h.note || '')));
+  } finally {
+    server.close();
+  }
+});

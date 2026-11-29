@@ -114,6 +114,19 @@ export class Store {
     return c;
   }
 
+  // Give a complaint to an officer (`to` is { id, name, designation }), with
+  // who did it; the history says so. Internal: never shown to the citizen.
+  assign(id, to, by) {
+    const c = this.get(id);
+    if (!c) return null;
+    const at = new Date().toISOString();
+    c.assignedTo = { id: to.id, name: to.name, designation: to.designation || '', at, by: by.id };
+    c.history.push({ at, status: c.status, note: `Assigned to ${to.name}${by.id !== to.id ? ` by ${by.name}` : ''}`, internal: true });
+    this.save();
+    events.emit('complaint', { type: 'assign', complaint: c });
+    return c;
+  }
+
   // An officer's note after checking a complaint (for example after calling
   // the citizen). Internal: never shown to the citizen. `outcome` (optional)
   // sets the verification: verified, not-genuine, no-response or called.
