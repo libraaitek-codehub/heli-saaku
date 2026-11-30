@@ -132,12 +132,6 @@ nav .links { display: flex; gap: 8px; margin-left: auto; flex-wrap: wrap; }
     <p class="faint" style="font-size: 13px; margin: 10px 0 0" data-i18n="liveNote">Bengaluru's Sahaaya system gets about 1,070 complaints a day, and 36% already come by phone call (our analysis of 1.23 million public Sahaaya records).</p>
   </section>
 
-  <section class="sec" id="embed" aria-labelledby="embed-title">
-    <h2 id="embed-title" data-i18n="embedTitle">Add Heli Saaku to your website</h2>
-    <p class="muted" style="margin: 0 0 10px; max-width: 640px" data-i18n="embedLead">Ward offices, residents' associations and city portals can add the voice complaint button with one line. Every feature comes with it: four languages, hands-free voice, the danger check, the editable form and filing to the ward officer.</p>
-    <pre class="glass" style="border-radius: 14px; padding: 12px 14px; overflow-x: auto; font-size: 13px; margin: 0"><code id="embed-code"></code></pre>
-    <p style="margin: 10px 0 0"><a href="/embed-demo" data-i18n="embedDemo">See it on a demo website</a></p>
-  </section>
 
   <section class="sec" id="track" aria-labelledby="track-title">
     <h2 id="track-title" data-i18n="trackTitle">Track a complaint</h2>
@@ -155,7 +149,6 @@ nav .links { display: flex; gap: 8px; margin-left: auto; flex-wrap: wrap; }
   </footer>
 </div>
 <script>
-document.getElementById('embed-code').textContent = `<script src="${location.origin}/embed.js" data-lang="kn" async><\/script>`;
 fetch('/api/stats').then((r) => r.json()).then((s) => {
   document.getElementById('n-voices').textContent = s.voices;
   document.getElementById('n-complaints').textContent = s.complaints;

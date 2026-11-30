@@ -142,9 +142,9 @@ Goal: every complaint Heli Saaku files should contain **everything the city's ow
 | [coding-parrot/pothole-reporter](https://github.com/coding-parrot/pothole-reporter) | Karnataka local-body list with officer contact emails, plus ward polygons | MIT | Reference for routing to the right local body later |
 | [reply2vikas/civicpulse](https://github.com/reply2vikas/civicpulse) | Severity per Sahaaya category, worked out from real data | — | An idea for our urgent-first sorting; write our own version |
 | [VisionStack-404/CIVIX-PULSE](https://github.com/VisionStack-404/CIVIX-PULSE) | Merging duplicates by distance + text + image | — | An idea only |
-| [ppraveen2023/saathi](https://github.com/ppraveen2023/saathi) | A `MOCKED.md` saying honestly what's real and what's faked | — | Do the same in our README for the judges |
+| [ppraveen2023/saathi](https://github.com/ppraveen2023/saathi) | A `MOCKED.md` saying honestly what's real and what's faked | — | Do the same in our README |
 
-We don't copy any of their code: the rules require code written during the hackathon. We use **open data** (with credit) and **ideas**.
+We don't copy any of their code: we write our own. We use **open data** (with credit) and **ideas**.
 
 ---
 
@@ -192,7 +192,7 @@ Source: [Vonter/bbmp-citizen-grievances](https://github.com/Vonter/bbmp-citizen-
 ## 7. Still to confirm
 
 - The current GBA ward list (the city moved to GBA with new corporations; the pitch says 369 wards). The DataMeet boundaries are the 2022 version.
-- Whether Sahaaya or iPGRS offer an API for filing complaints. For the prototype we export in Sahaaya's field format; for the finale we ask GBA/ICCC for access.
+- Whether Sahaaya or iPGRS offer an API for filing complaints. For the prototype we export in Sahaaya's field format; for the full product we ask GBA/ICCC for access.
 - Helpline numbers (1533, 1912, 1916, 1902): check each on the agency's site before showing them in the app.
 
 ### Sources

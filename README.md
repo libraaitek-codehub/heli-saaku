@@ -4,8 +4,10 @@
 
 Heli Saaku is a voice-first complaint assistant for Indian cities, piloted for Bengaluru. A citizen says the problem in Kannada, Hindi, Tamil or English, or a mix ("Road alli dodda pothole ide, two weeks aaytu"). The assistant asks only what is missing, warns at once about danger, writes the complaint out clearly, and lets the citizen check and change it before filing. The city gets a complete, correctly routed complaint, with the government forms (Sahaaya, Karnataka Praja Seva, CPGRAMS, eGov DIGIT) already filled in.
 
-> **Status:** working prototype for the *Build for Bharat* hackathon (Round 2, Nov 2026). It runs with **no API keys**; keys only add better voice and understanding.
+> **Status:** working prototype (Nov 2026). It runs with **no API keys**; keys only add better voice and understanding.
 
+> **Live demo:** https://heli-saaku.onrender.com (free hosting: the first visit after a quiet spell takes about a minute to wake up).
+>
 > **Try it in a minute:** `docker compose up`, then
 > - **Citizen:** open http://localhost:3000/report and speak (or type) a problem.
 > - **Officer:** open http://localhost:3000/officer and sign in as `ward45` (Malleshwaram), `ward99` (Rajaji Nagar), `west-zone` or `supervisor`, all with the demo password **`heli-saaku-demo`**. Each officer sees only their own area. [More below](#officer-sign-in).
@@ -289,13 +291,13 @@ public/          the browser side (plain JS modules, no build)
                    officer dashboard, map, one complaint, assessment and verification
   i18n/            page language: ui.js + strings in 4 languages
   vad.js · audio.js · embed.js · org.js · theme.js · styles.css
-test/            61 tests (node --test), no network or keys needed
+test/            62 tests (node --test), no network or keys needed
 data/            Sahaaya categories and counts (ODbL), demo officer accounts
 scripts/         add-officer.js
 docs/            plan, architecture, government forms, research notes
 ```
 
-Every code file is under 400 lines (the largest is about 290) and starts with a comment saying what it does; each function says why it works the way it does. How it fits together: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+Every code file is under 400 lines (the largest is about 330) and starts with a comment saying what it does; each function says why it works the way it does. How it fits together: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Tests
 
@@ -303,7 +305,7 @@ Every code file is under 400 lines (the largest is about 290) and starts with a 
 npm test
 ```
 
-61 tests, with AI and speech faked, so they run offline with no keys. They cover:
+62 tests, with AI and speech faked, so they run offline with no keys. They cover:
 - the Kannada, Tamil and Hindi conversations;
 - the danger check;
 - duplicate merging, and spoken and typed edits;

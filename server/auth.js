@@ -19,7 +19,7 @@ const SESSION_MS = 8 * 3600 * 1000; // one working day
 const MAX_FAILS = 5; // per officer ID and per address, in 15 minutes
 const FAIL_WINDOW_MS = 15 * 60 * 1000;
 // The demo accounts' shared password (data/officers.json, "demo": true). It is
-// public (README, and the sign-in page while demo accounts are on), so judges
+// public (README, and the sign-in page while demo accounts are on), so anyone
 // can try the dashboard; OFFICER_DEMO=off removes those accounts.
 export const DEMO_PASSWORD = 'heli-saaku-demo';
 

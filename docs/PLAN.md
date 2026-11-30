@@ -6,7 +6,7 @@
 Status: planning (no code yet) · Date: 27 Nov 2026
 **Scope: a complete, production product used by real citizens and real ward officers, not a demo.** Simulated voice exists only as a testing tool and outage fallback.
 
-> **Two stages.** This plan is the full product for the **finale (13 Dec)**. The **Round 2 build (due 30 Nov)** is a working slice of it on a lighter stack: Node + plain HTML/JS, one Docker service on port 3000, no keys needed (see [TECH_NOTES.md §11](TECH_NOTES.md)). The Expo / Next.js / PostGIS stack in §12 is for the finale.
+> **Two stages.** This plan is the full product. The **current prototype** is a working slice of it on a lighter stack: Node + plain HTML/JS, one Docker service on port 3000, no keys needed (see [TECH_NOTES.md §11](TECH_NOTES.md)). The Expo / Next.js / PostGIS stack in §12 is for the full product.
 
 ---
 

@@ -4,7 +4,7 @@ Research notes · 27 Nov 2026 · Heli Saaku
 
 **What I did:** searched GitHub, picked the projects closest to Heli Saaku, and cloned 6 of them into a scratch folder to read their code. I didn't install or run any of it. Below is a plain explanation of how each one works, what's good, what's weak, and what we'll use.
 
-**One rule first:** the hackathon wants code **we write during the hackathon**. So we **don't copy their code**. We take three kinds of things:
+**One rule first:** we write our own code. So we **don't copy their code**. We take three kinds of things:
 1. **API facts:** the exact way to call Sarvam and Wispr Flow, proven by working code.
 2. **Design patterns:** good ideas we write ourselves.
 3. **Open data:** with credit, where the licence allows.
@@ -66,11 +66,11 @@ Tap mic → browser records (MediaRecorder, webm)
 
 ### Good
 - Clean **voice in → voice out** loop, the same shape as ours.
-- **`MOCKED.md`** tells reviewers exactly what's real and what's faked. Judges appreciate that honesty.
+- **`MOCKED.md`** tells readers exactly what's real and what's faked. That honesty builds trust.
 - `mode: "codemix"` handles mixed Hindi-English speech.
 
 ### Weak
-- **Crashes with an error if the Sarvam key is missing.** That would fail our hackathon rule.
+- **Crashes with an error if the Sarvam key is missing.** That would break our rule that it runs with no keys.
 - One question, one answer. No multi-step conversation and no confirmation.
 - Needs 3 paid services (Sarvam, OpenAI, Supabase).
 
@@ -83,7 +83,7 @@ Tap mic → browser records (MediaRecorder, webm)
 ---
 
 ## 3. JanSamadhan (ps-crm)
-**Repo:** [MrPanda009/ps-crm](https://github.com/MrPanda009/ps-crm) · **What it is:** a large civic grievance platform for Delhi, with 4 portals (citizen, authority, worker, admin). A hackathon entry from March 2026, updated in April.
+**Repo:** [MrPanda009/ps-crm](https://github.com/MrPanda009/ps-crm) · **What it is:** a large civic grievance platform for Delhi, with 4 portals (citizen, authority, worker, admin). Started in March 2026, updated in April.
 
 ### How it works
 ```
@@ -112,9 +112,9 @@ Citizen → Gemini "Seva" chatbot  OR  manual form  OR  WhatsApp bot
 - WhatsApp **closure confirmation**, the same idea as our "Was it fixed?".
 
 ### Weak
-- **Its Docker Compose uses `env_file: .env`, so `docker compose up` fails if `.env` is missing.** That breaks our hackathon rule. We must avoid this.
+- **Its Docker Compose uses `env_file: .env`, so `docker compose up` fails if `.env` is missing.** That breaks our rule that it runs with no setup. We must avoid this.
 - Voice is a side feature. The main path is typing to a chatbot or filling a form.
-- Very large (3 services, many env variables). Hard for a judge to run.
+- Very large (3 services, many env variables). Hard for a newcomer to run.
 
 ### What we take
 - **SLA by severity:** critical 4 h, high 48 h, medium 7 days, low 14 days, mapped onto Sahaaya categories (see GOV_FIELDS.md).
@@ -177,14 +177,14 @@ Complaint text → Gemini classifies it (if GEMINI_API_KEY is set)
 
 ### Technology
 - **Backend:** Express + TypeScript + **Socket.IO** (pushes live updates to dashboards).
-- **Web:** Next.js + Tailwind. **Mobile:** **Expo (React Native)**, the same stack we plan for the finale app.
+- **Web:** Next.js + Tailwind. **Mobile:** **Expo (React Native)**, the same stack we plan for the full app.
 - **Storage:** in memory by default, PostgreSQL if configured.
 - **Jobs:** Bull + Redis if configured, else `setTimeout`.
 - **No-key classifier:** checks for Hinglish words such as *nali/naali* (drain), *kachra* (garbage), *sadak/gaddha* (road/pothole), *batti/andhera* (light/darkness), *paani/phoot* (water/burst), *bijli/current/wire/shock* (electricity → highest priority, 8 h SLA), *aag/gas* (fire/gas).
 - **Demo mode:** `DEMO_SLA=true` shrinks SLAs to 30 seconds to 3 minutes, so you can **see escalation happen live in a demo**.
 
 ### Good
-- **Every paid service has a free fallback.** That is exactly the hackathon rule.
+- **Every paid service has a free fallback.** That is exactly our rule.
 - A **demo SLA switch** is perfect for a 3-minute video.
 - The Expo app proves the same backend can serve mobile.
 
@@ -217,7 +217,7 @@ OpenCity BBMP CSVs → clean → Parquet file
 
 ### Good
 - **A severity map for Sahaaya's real category names**, already thought through.
-- A transparent priority formula, explainable to officers and judges.
+- A transparent priority formula, explainable to officers and citizens.
 - Works with no key (template text instead of Gemini).
 
 ### Weak
@@ -249,7 +249,7 @@ These are real apps that call the Wispr Flow API. They confirm the official docs
 |---|---|---|---|
 | [Vonter/bbmp-citizen-grievances](https://github.com/Vonter/bbmp-citizen-grievances) | **1.23 million real Sahaaya complaints** (2020 to Aug 2026): category, sub-category, ward, zone, status, channel, officer role, rating | ODbL (must credit; share-alike if we republish changed data) | Real category names, statuses and pilot ward spellings; numbers for the pitch (see GOV_FIELDS.md) |
 | [datameet/Municipal_Spatial_Data](https://github.com/datameet/Municipal_Spatial_Data/tree/master/Bangalore) | Bengaluru **ward boundary maps** (GeoJSON, 243 wards, 2022) | CC BY-SA 2.5 India | Find "Malleshwaram" or "Rajaji Nagar" from a GPS point |
-| [coding-parrot/pothole-reporter](https://github.com/coding-parrot/pothole-reporter) | Android app: AI detects potholes in photos and emails the right Karnataka local body. Includes **Karnataka local-body list + ward polygons + officer contacts** | MIT | Reference for routing beyond Bengaluru at the finale |
+| [coding-parrot/pothole-reporter](https://github.com/coding-parrot/pothole-reporter) | Android app: AI detects potholes in photos and emails the right Karnataka local body. Includes **Karnataka local-body list + ward polygons + officer contacts** | MIT | Reference for routing beyond Bengaluru later |
 
 ---
 
@@ -271,7 +271,7 @@ Body (multipart form):
 Reply: { "transcript": "...", "language_code": "kn-IN" }
 ```
 
-**Wispr Flow (the hackathon's partner; needs approved access)**
+**Wispr Flow (needs approved access)**
 ```
 POST https://platform-api.wisprflow.ai/api/v1/dash/api
 Header:  Authorization: Bearer <WISPR_API_KEY>
@@ -328,19 +328,19 @@ Reply: { "audios": ["<base64 wav>"] }
 
 | Part | Choice | Why |
 |---|---|---|
-| Server | **Node.js 24 + a small HTTP server** (no heavy framework) | One `docker compose up`, starts in a second, easy for judges |
+| Server | **Node.js 24 + a small HTTP server** (no heavy framework) | One `docker compose up`, starts in a second, easy for anyone to run |
 | Web app | **Plain HTML, CSS and JavaScript modules**, no build step | Nothing to compile inside Docker; the glossy design ports straight from the mockups |
 | Storage | **A JSON file** in a Docker volume, seeded with demo data | No database server to set up; fine for a prototype |
 | Live dashboard | **Server-Sent Events** | The officer screen updates the moment a citizen files, with no library |
 | Conversation | **Our own state machine** (the 9 steps) + **our own keyword and rule understanding** in 4 languages | Works with no AI key; predictable; testable |
 | Optional AI | An LLM (Claude or Sarvam-M) for harder sentences, **only if a key is set** | Better understanding when available, never required |
-| Voice in | **Wispr Flow → Sarvam → browser → simulated**, the first that's available | Matches the hackathon partner, but never blocks |
-| Voice out | **Pre-recorded prompts** (generated once with Sarvam, saved in the repo) → Sarvam live → browser voice | Judges hear real Kannada, Hindi and Tamil **even with no key** |
+| Voice in | **Wispr Flow → Sarvam → browser → simulated**, the first that's available | Best dictation quality, but never blocks |
+| Voice out | **Pre-recorded prompts** (generated once with Sarvam, saved in the repo) → Sarvam live → browser voice | Users hear real Kannada, Hindi and Tamil **even with no key** |
 | Maps | **Leaflet + OpenStreetMap** tiles | Free, no key |
 | Duplicates | Same Sahaaya category + open + within **50 m** (haversine) | Simple and explainable |
 | SLA | Per category, plus a **`DEMO_FAST_SLA`** switch | Shows "overdue → escalated" live in the video |
 | Docker | One service, `ports: 3000:3000`, settings via `environment:` with empty defaults, **no required `.env`** | Avoids JanSamadhan's mistake |
-| Honesty | `REAL_VS_SIMULATED.md` + a Settings screen showing each engine's state ("key not set") | Judges see exactly what's live |
+| Honesty | `REAL_VS_SIMULATED.md` + a Settings screen showing each engine's state ("key not set") | Anyone sees exactly what's live |
 
 ---
 
@@ -348,9 +348,9 @@ Reply: { "audios": ["<base64 wav>"] }
 
 | # | Item | Who | Why |
 |---|---|---|---|
-| 1 | **Apply for Wispr Flow API access** (enterprise@wisprflow.ai, or ask on the hackathon Discord) | You | Access needs approval; until then Sarvam or the browser does live voice |
+| 1 | **Apply for Wispr Flow API access** (enterprise@wisprflow.ai) | You | Access needs approval; until then Sarvam or the browser does live voice |
 | 2 | **Get a Sarvam API key** (dashboard.sarvam.ai) | You | Needed once to make the Kannada, Hindi and Tamil prompt audio, and for live voice in the video |
-| 3 | GitHub repo name (e.g. `heli-saaku`) + your OK to create it **public** | You | Required for submission |
+| 3 | GitHub repo name (e.g. `heli-saaku`) + your OK to create it **public** | You | Needed to publish |
 | 4 | **2–3 real users** test it unaided on 29 Nov (an auto driver, a vendor, an elderly person) | You | Required by the brief; film it for the video |
 | 5 | Landmark list for Malleshwaram and Rajaji Nagar (temples, bus stops, markets, schools) from OpenStreetMap | Me, during the build | Landmark-only location and "two Ganesha temples" |
 | 6 | Ward outlines for the 2 wards from the DataMeet maps | Me, during the build | Find the ward from GPS |
