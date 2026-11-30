@@ -291,7 +291,7 @@ public/          the browser side (plain JS modules, no build)
                    officer dashboard, map, one complaint, assessment and verification
   i18n/            page language: ui.js + strings in 4 languages
   vad.js · audio.js · embed.js · org.js · theme.js · styles.css
-test/            62 tests (node --test), no network or keys needed
+test/            65 tests (node --test), no network or keys needed
 data/            Sahaaya categories and counts (ODbL), demo officer accounts
 scripts/         add-officer.js
 docs/            plan, architecture, government forms, research notes
@@ -305,7 +305,7 @@ Every code file is under 400 lines (the largest is about 330) and starts with a 
 npm test
 ```
 
-62 tests, with AI and speech faked, so they run offline with no keys. They cover:
+65 tests, with AI and speech faked, so they run offline with no keys. They cover:
 - the Kannada, Tamil and Hindi conversations;
 - the danger check;
 - duplicate merging, and spoken and typed edits;
@@ -314,7 +314,8 @@ npm test
 - speech engine choice and the exact Sarvam and Wispr requests;
 - voice activity detection;
 - the AI checks, including a regression test for every AI mistake found in real runs;
-- consent for the mobile number.
+- consent for the mobile number;
+- the three test voices in the app, played line by line until each complaint is filed.
 
 ## Known limits
 
