@@ -24,13 +24,12 @@ function engines() {
   const sp = speechEngines();
   const ai = llmProvider();
   return {
-    listen: sp.stt, // 'browser' | 'sarvam' | 'wispr'
-    listenFallback: sp.sttFallback,
+    listen: sp.stt, // 'browser' | 'sarvam'
     speak: sp.tts, // 'browser' | 'sarvam'
     ai: ai || 'rules', // 'claude' | 'gemini' | 'sarvam' | 'rules'
     understanding: aiFirst() ? 'ai-first' : 'rules-first',
     notes: {
-      listen: { browser: "The phone's own speech recognition", sarvam: 'Sarvam saaras:v4 (code-mixed speech)', wispr: 'Wispr Flow' }[sp.stt],
+      listen: { browser: "The phone's own speech recognition", sarvam: 'Sarvam saaras:v4 (code-mixed speech)' }[sp.stt],
       speak: { browser: "The phone's own voice", sarvam: 'Sarvam bulbul:v3' }[sp.tts],
       ai: { claude: 'Claude understands and writes the description', gemini: 'Gemini understands and writes the description', sarvam: 'Sarvam (sarvam-105b) understands and writes the description' }[ai] || 'No AI key: rules fill the form',
     },

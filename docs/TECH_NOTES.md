@@ -5,7 +5,7 @@ Research notes · 27 Nov 2026 · Heli Saaku
 **What I did:** searched GitHub, picked the projects closest to Heli Saaku, and cloned 6 of them into a scratch folder to read their code. I didn't install or run any of it. Below is a plain explanation of how each one works, what's good, what's weak, and what we'll use.
 
 **One rule first:** we write our own code. So we **don't copy their code**. We take three kinds of things:
-1. **API facts:** the exact way to call Sarvam and Wispr Flow, proven by working code.
+1. **API facts:** the exact way to call Sarvam, proven by working code.
 2. **Design patterns:** good ideas we write ourselves.
 3. **Open data:** with credit, where the licence allows.
 
@@ -18,12 +18,10 @@ Research notes · 27 Nov 2026 · Heli Saaku
 4. [CIVIX-PULSE: AI triage via Telegram](#4-civix-pulse)
 5. [SANKALP AI (IndiaInnovates): complaint workflow with no-key fallback](#5-sankalp-ai-indiainnovates)
 6. [CivicPulse: ward-officer analytics on real BBMP data](#6-civicpulse)
-7. [Wispr Flow API clients (corsair, coredevices)](#7-wispr-flow-api-clients)
-8. [Data repos (Sahaaya dataset, ward maps, Pothole Reporter)](#8-data-repos)
-9. [How the voice APIs work, explained simply](#9-how-the-voice-apis-work)
-10. [What we'll do differently, and why we'll stand out](#10-what-we-do-differently)
-11. [Our technology choices for the prototype](#11-our-technology-choices)
-12. [Still to do before or while building](#12-still-to-do)
+7. [Data repos (Sahaaya dataset, ward maps, Pothole Reporter)](#7-data-repos)
+8. [How the voice APIs work, explained simply](#8-how-the-voice-apis-work)
+9. [What we'll do differently, and why we'll stand out](#9-what-we-do-differently)
+10. [Our technology choices for the prototype](#10-our-technology-choices)
 
 ---
 
@@ -36,7 +34,7 @@ Research notes · 27 Nov 2026 · Heli Saaku
 | **CIVIX-PULSE** | Python FastAPI, Telegram bot, Groq Whisper, Llama vision, Supabase | Telegram text, photo, voice note | ⚠️ One voice note, no conversation | Mostly English | ❌ | Merging duplicates, urgency scoring |
 | **SANKALP AI** | Express + Socket.IO, Next.js, Expo mobile, Gemini, optional Redis/Postgres | Text | ❌ | Hinglish keywords | ✅ Fallback classifier | Works with no keys, SLA timers, a mobile app |
 | **CivicPulse** | Python, pandas / NVIDIA cuDF, Streamlit, Gemini | (none: officer analytics) | ❌ | — | ✅ Template fallback | Severity per Sahaaya category, real BBMP data |
-| **Heli Saaku (us)** | Node, plain web app, Sarvam / Wispr / browser voice | **A full spoken conversation** | ✅ **The whole flow** | Kannada, Hindi, Tamil, English, code-mixed | ✅ **Must** | — |
+| **Heli Saaku (us)** | Node, plain web app, Sarvam / browser voice | **A full spoken conversation** | ✅ **The whole flow** | Kannada, Hindi, Tamil, English, code-mixed | ✅ **Must** | — |
 
 **Key point:** none of them has a **back-and-forth spoken conversation** that asks only for what's missing, checks the location aloud and reads the complaint back. Saathi comes closest, but it handles bill lookups, not complaints.
 
@@ -75,7 +73,7 @@ Tap mic → browser records (MediaRecorder, webm)
 - Needs 3 paid services (Sarvam, OpenAI, Supabase).
 
 ### What we take
-- The exact Sarvam STT and TTS calls (section 9).
+- The exact Sarvam STT and TTS calls (section 8).
 - The pattern of keeping keys on the server: the browser → our server → Sarvam.
 - A **`REAL_VS_SIMULATED.md`** file in our repo.
 - `pace 0.9` for elderly users.
@@ -185,7 +183,7 @@ Complaint text → Gemini classifies it (if GEMINI_API_KEY is set)
 
 ### Good
 - **Every paid service has a free fallback.** That is exactly our rule.
-- A **demo SLA switch** is perfect for a 3-minute video.
+- A **demo SLA switch** is perfect for a short demo.
 - The Expo app proves the same backend can serve mobile.
 
 ### Weak
@@ -195,7 +193,7 @@ Complaint text → Gemini classifies it (if GEMINI_API_KEY is set)
 ### What we take
 - **The fallback pattern everywhere:** an AI key → else rules. Redis → else memory. Database → else a JSON file.
 - **A keyword classifier written fresh for Bengaluru** in Kannada, Hindi, Tamil and English: *gundi* (pothole), *kasa* (garbage), *deepa/light* (streetlight), *neeru* (water), *charandi* (drain), *mara* (tree), *nayi* (dog), plus Hindi and Tamil equivalents. The hazard words (*current wire, shock, gas, manhole open*) jump straight to URGENT.
-- **A `DEMO_FAST_SLA` switch** so the video can show "overdue → escalated" in seconds.
+- **A `DEMO_FAST_SLA` switch** so a demo can show "overdue → escalated" in seconds.
 - **Live dashboard updates** (we'll use simple Server-Sent Events, which need no library).
 
 ---
@@ -229,21 +227,7 @@ OpenCity BBMP CSVs → clean → Parquet file
 
 ---
 
-## 7. Wispr Flow API clients
-**Repos:** [corsairdev/corsair](https://github.com/corsairdev/corsair) (TypeScript), [coredevices/mobileapp](https://github.com/coredevices/mobileapp) (Kotlin), [fastrepl/anarlog](https://github.com/fastrepl/anarlog) (Rust)
-
-These are real apps that call the Wispr Flow API. They confirm the official docs:
-- **Base URL:** `https://platform-api.wisprflow.ai/api/v1/dash`
-- **The live (WebSocket) endpoint used by the mobile app:** `wss://platform-api.wisprflow.ai/api/v1/dash/client_ws?client_key=Bearer <token>`
-- **Audio:** 16 kHz, 16-bit, mono, sent in **1-second packets**.
-- They refresh the token if the server answers 403, and allow a 120-second timeout for large uploads.
-- Corsair **removes audio and tokens from error logs** so they never leak. A good privacy habit for us too.
-
-**What we take:** the exact endpoints and audio format (section 9), the token-refresh pattern, and not logging audio.
-
----
-
-## 8. Data repos
+## 7. Data repos
 
 | Repo | What's inside | Licence | Our use |
 |---|---|---|---|
@@ -253,7 +237,7 @@ These are real apps that call the Wispr Flow API. They confirm the official docs
 
 ---
 
-## 9. How the voice APIs work
+## 8. How the voice APIs work
 
 ### Speech-to-text ("STT"): turning the citizen's voice into text
 
@@ -270,18 +254,6 @@ Body (multipart form):
   language_code = kn-IN | hi-IN | ta-IN | en-IN
 Reply: { "transcript": "...", "language_code": "kn-IN" }
 ```
-
-**Wispr Flow (needs approved access)**
-```
-POST https://platform-api.wisprflow.ai/api/v1/dash/api
-Header:  Authorization: Bearer <WISPR_API_KEY>
-Body (JSON): { "audio": "<base64 16 kHz WAV>", "language": ["kn"],
-               "context": { "dictionary_context": ["Malleshwaram", "Sampige Road", "8th Cross"] } }
-Reply: { "id": "...", "text": "...", "detected_language": "kn", "total_time": 432 }
-```
-- `dictionary_context` lets us tell Wispr our **local place names** in advance, which should help with landmarks.
-- The browser records webm, but Wispr wants **WAV at 16 kHz**. We convert in the browser with the Web Audio API (resample + write a WAV header). That's about 40 lines of our own code.
-- For the browser, our server swaps the org key for a **short-lived token** (`generate_access_token`), so the real key stays secret.
 
 **Browser built-in (works with no key)**
 - Chrome's Web Speech API (`SpeechRecognition`) with `lang = "kn-IN"`. Free, but it only works well in Chrome, and audio goes to Google.
@@ -301,7 +273,7 @@ Reply: { "audios": ["<base64 wav>"] }
 **Browser built-in:** `speechSynthesis` speaks Kannada, Hindi or Tamil only if the phone has those voices installed (most Androids with Google TTS do; Linux desktops usually don't).
 
 ### What none of them give us
-**A confidence score.** The spec says "re-ask when confidence is below 0.8", but neither Sarvam nor Wispr returns one. So we compute our own:
+**A confidence score.** The spec says "re-ask when confidence is below 0.8", but Sarvam doesn't return one. So we compute our own:
 - Does the place match a known landmark or road?
 - Is the number clear ("5th" vs "15th")?
 - Is the answer empty or very short?
@@ -309,7 +281,7 @@ Reply: { "audios": ["<base64 wav>"] }
 
 ---
 
-## 10. What we do differently
+## 9. What we do differently
 
 | Gap in every other project | Heli Saaku |
 |---|---|
@@ -324,7 +296,7 @@ Reply: { "audios": ["<base64 wav>"] }
 
 ---
 
-## 11. Our technology choices
+## 10. Our technology choices
 
 | Part | Choice | Why |
 |---|---|---|
@@ -334,25 +306,11 @@ Reply: { "audios": ["<base64 wav>"] }
 | Live dashboard | **Server-Sent Events** | The officer screen updates the moment a citizen files, with no library |
 | Conversation | **Our own state machine** (the 9 steps) + **our own keyword and rule understanding** in 4 languages | Works with no AI key; predictable; testable |
 | Optional AI | An LLM (Claude or Sarvam-M) for harder sentences, **only if a key is set** | Better understanding when available, never required |
-| Voice in | **Wispr Flow → Sarvam → browser → simulated**, the first that's available | Best dictation quality, but never blocks |
+| Voice in | **Sarvam → browser → simulated**, the first that's available | Best code-mixed quality, but never blocks |
 | Voice out | **Pre-recorded prompts** (generated once with Sarvam, saved in the repo) → Sarvam live → browser voice | Users hear real Kannada, Hindi and Tamil **even with no key** |
 | Maps | **Leaflet + OpenStreetMap** tiles | Free, no key |
 | Duplicates | Same Sahaaya category + open + within **50 m** (haversine) | Simple and explainable |
-| SLA | Per category, plus a **`DEMO_FAST_SLA`** switch | Shows "overdue → escalated" live in the video |
+| SLA | Per category, plus a **`DEMO_FAST_SLA`** switch | Shows "overdue → escalated" live in a demo |
 | Docker | One service, `ports: 3000:3000`, settings via `environment:` with empty defaults, **no required `.env`** | Avoids JanSamadhan's mistake |
 | Honesty | `REAL_VS_SIMULATED.md` + a Settings screen showing each engine's state ("key not set") | Anyone sees exactly what's live |
 
----
-
-## 12. Still to do
-
-| # | Item | Who | Why |
-|---|---|---|---|
-| 1 | **Apply for Wispr Flow API access** (enterprise@wisprflow.ai) | You | Access needs approval; until then Sarvam or the browser does live voice |
-| 2 | **Get a Sarvam API key** (dashboard.sarvam.ai) | You | Needed once to make the Kannada, Hindi and Tamil prompt audio, and for live voice in the video |
-| 3 | GitHub repo name (e.g. `heli-saaku`) + your OK to create it **public** | You | Needed to publish |
-| 4 | **2–3 real users** test it unaided on 29 Nov (an auto driver, a vendor, an elderly person) | You | Required by the brief; film it for the video |
-| 5 | Landmark list for Malleshwaram and Rajaji Nagar (temples, bus stops, markets, schools) from OpenStreetMap | Me, during the build | Landmark-only location and "two Ganesha temples" |
-| 6 | Ward outlines for the 2 wards from the DataMeet maps | Me, during the build | Find the ward from GPS |
-| 7 | Live link (optional bonus, must stay up until 2 Dec), e.g. Render or Railway free tier | Decide later | Small bonus |
-| 8 | Pitch deck PDF (text-heavy) + 3-minute video script | Me drafts, you record | Required |

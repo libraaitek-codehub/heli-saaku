@@ -1,4 +1,4 @@
-// Cloud speech through Sarvam or Wispr Flow. The keys stay on this server.
+// Cloud speech through Sarvam. The keys stay on this server.
 import { LANGS } from '../i18n.js';
 import { transcribe, synthesize } from '../speech.js';
 import { need, clip } from '../http.js';

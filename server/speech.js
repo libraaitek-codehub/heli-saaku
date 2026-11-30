@@ -2,32 +2,23 @@
 //
 //   keys set                 listening (speech to text)   speaking (text to speech)
 //   none                     phone's own                  phone's own
-//   SARVAM only              Sarvam (saaras:v4)           Sarvam (bulbul:v3)
-//   WISPR + SARVAM           Wispr Flow                   Sarvam (bulbul:v3)
-//   WISPR only               Wispr Flow                   phone's own
+//   SARVAM                   Sarvam (saaras:v4)           Sarvam (bulbul:v3)
 //
-// If a cloud engine fails, the next one is tried, and the phone's own engine
-// is always the last fallback (the app handles that side). Audio is never
-// logged or stored.
+// If Sarvam fails, the phone's own engine takes over (the app handles that
+// side). Audio is never logged or stored.
 
 // The cloud speech services and the language codes they expect.
 const SARVAM = 'https://api.sarvam.ai';
-const WISPR = 'https://platform-api.wisprflow.ai/api/v1/dash/api';
 const SPEECH_CODE = { en: 'en-IN', kn: 'kn-IN', hi: 'hi-IN', ta: 'ta-IN' };
 
 // Which engines are on, from the keys (see the table above).
 export function speechEngines(env = process.env) {
   const sarvam = Boolean(env.SARVAM_API_KEY);
-  const wispr = Boolean(env.WISPR_API_KEY);
-  return {
-    stt: wispr ? 'wispr' : sarvam ? 'sarvam' : 'browser',
-    sttFallback: wispr && sarvam ? 'sarvam' : null,
-    tts: sarvam ? 'sarvam' : 'browser',
-  };
+  return { stt: sarvam ? 'sarvam' : 'browser', tts: sarvam ? 'sarvam' : 'browser' };
 }
 
-// Words we expect to hear, so the engines spell local names right:
-// Sarvam "keyterms" (max 50, 64 chars each), Wispr "dictionary_context".
+// Words we expect to hear, so the engine spells local names right:
+// Sarvam "keyterms" (max 50, 64 chars each).
 // Only short proper names. Descriptive phrases ("Ganesha temple by the bus
 // stop") must never be hints: in testing, Sarvam pulled a transcript towards
 // such a phrase and invented "by the bus stop", which the citizen never said.
@@ -51,22 +42,14 @@ function fail(engine, status) {
 
 // Speech to text. `wav` is a 16 kHz mono WAV Buffer (the app converts to it).
 export async function transcribe({ wav, lang = 'kn', region, env = process.env, fetchImpl = fetch }) {
-  const { stt, sttFallback } = speechEngines(env);
-  const order = [stt, sttFallback].filter((e) => e && e !== 'browser');
-  if (!order.length) { const e = new Error('No speech engine key is set'); e.status = 400; throw e; }
-  let lastErr;
-  for (const engine of order) {
-    try {
-      const text = engine === 'wispr'
-        ? await wisprStt({ wav, lang, region, env, fetchImpl })
-        : await sarvamStt({ wav, lang, region, env, fetchImpl });
-      return { text: (text || '').trim(), engine };
-    } catch (err) {
-      lastErr = err;
-      console.warn(`[speech] ${engine} listening failed: ${err.message}`); // never the audio
-    }
+  if (speechEngines(env).stt !== 'sarvam') { const e = new Error('No speech engine key is set'); e.status = 400; throw e; }
+  try {
+    const text = await sarvamStt({ wav, lang, region, env, fetchImpl });
+    return { text: (text || '').trim(), engine: 'sarvam' };
+  } catch (err) {
+    console.warn(`[speech] sarvam listening failed: ${err.message}`); // never the audio
+    throw err;
   }
-  throw lastErr;
 }
 
 // Sarvam saaras:v4, code-mixed mode: keeps "Road alli dodda pothole ide"
@@ -87,23 +70,6 @@ async function sarvamStt({ wav, lang, region, env, fetchImpl }) {
   if (!res.ok) throw fail('Sarvam', res.status);
   const data = await res.json();
   return data.transcript;
-}
-
-// Wispr Flow: base64 WAV in, text out, with the same place-name hints.
-async function wisprStt({ wav, lang, region, env, fetchImpl }) {
-  const res = await fetchImpl(WISPR, {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${env.WISPR_API_KEY}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      audio: Buffer.from(wav).toString('base64'),
-      language: [lang],
-      context: { dictionary_context: expectedWords(region) },
-    }),
-    signal: AbortSignal.timeout(20000),
-  });
-  if (!res.ok) throw fail('Wispr Flow', res.status);
-  const data = await res.json();
-  return data.text;
 }
 
 // Text to speech with Sarvam Bulbul. Returns a WAV Buffer.

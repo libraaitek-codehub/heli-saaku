@@ -1,6 +1,6 @@
-// Recording for the cloud speech engines (Sarvam, Wispr Flow): record until
-// the voice activity detector says the person has finished, then convert to
-// 16 kHz mono WAV, the format both engines accept.
+// Recording for the cloud speech engine (Sarvam): record until the voice
+// activity detector says the person has finished, then convert to 16 kHz
+// mono WAV, the format it accepts.
 import { MicVad, micStream } from '/vad.js';
 
 // Can this browser record from the mic (needed for the cloud speech engines)?

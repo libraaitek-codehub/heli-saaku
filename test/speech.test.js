@@ -1,5 +1,5 @@
-// The speech and AI engine choice, and the exact requests sent to Sarvam,
-// Wispr Flow and the Sarvam LLM (with fetch faked: no network, no keys).
+// The speech and AI engine choice, and the exact requests sent to Sarvam
+// speech and the Sarvam LLM (with fetch faked: no network, no keys).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { speechEngines, transcribe, synthesize, expectedWords } from '../server/speech.js';
@@ -9,10 +9,8 @@ import { REGIONS } from '../server/regions.js';
 const WAV = Buffer.concat([Buffer.from('RIFF'), Buffer.alloc(100)]);
 
 test('engine choice follows the keys', () => {
-  assert.deepEqual(speechEngines({}), { stt: 'browser', sttFallback: null, tts: 'browser' });
-  assert.deepEqual(speechEngines({ SARVAM_API_KEY: 's' }), { stt: 'sarvam', sttFallback: null, tts: 'sarvam' });
-  assert.deepEqual(speechEngines({ SARVAM_API_KEY: 's', WISPR_API_KEY: 'w' }), { stt: 'wispr', sttFallback: 'sarvam', tts: 'sarvam' });
-  assert.deepEqual(speechEngines({ WISPR_API_KEY: 'w' }), { stt: 'wispr', sttFallback: null, tts: 'browser' });
+  assert.deepEqual(speechEngines({}), { stt: 'browser', tts: 'browser' });
+  assert.deepEqual(speechEngines({ SARVAM_API_KEY: 's' }), { stt: 'sarvam', tts: 'sarvam' });
 });
 
 test('AI provider: Claude, Gemini, or rules', () => {
@@ -43,27 +41,11 @@ test('Sarvam listening: saaras:v4, code-mix mode, language, local place names', 
   assert.ok(terms.includes('Malleshwaram') && terms.length <= 50 && terms.every((t) => t.length <= 64));
 });
 
-test('Wispr + Sarvam: Wispr listens; if Wispr fails, Sarvam takes over', async () => {
-  const calls = [];
-  const fetchImpl = async (url, opts) => {
-    calls.push(url);
-    if (url.includes('wisprflow')) {
-      const body = JSON.parse(opts.body);
-      assert.equal(opts.headers.Authorization, 'Bearer wkey');
-      assert.deepEqual(body.language, ['ta']);
-      assert.ok(body.context.dictionary_context.length > 0);
-      assert.equal(Buffer.from(body.audio, 'base64').subarray(0, 4).toString(), 'RIFF');
-      return { ok: false, status: 503 };
-    }
-    return { ok: true, json: async () => ({ transcript: 'மின் கம்பி' }) };
-  };
-  const r = await transcribe({ wav: WAV, lang: 'ta', env: { WISPR_API_KEY: 'wkey', SARVAM_API_KEY: 's' }, fetchImpl });
-  assert.equal(r.engine, 'sarvam');
-  assert.equal(calls.length, 2);
-
-  const ok = await transcribe({ wav: WAV, lang: 'ta', env: { WISPR_API_KEY: 'wkey', SARVAM_API_KEY: 's' },
-    fetchImpl: async () => ({ ok: true, json: async () => ({ text: 'from wispr' }) }) });
-  assert.deepEqual(ok, { text: 'from wispr', engine: 'wispr' });
+test('Sarvam listening fails: a 502 for the phone, which then uses its own engine', async () => {
+  const r = transcribe({ wav: WAV, lang: 'ta', env: { SARVAM_API_KEY: 's' }, fetchImpl: async () => ({ ok: false, status: 503 }) });
+  await assert.rejects(r, (err) => err.status === 502);
+  const none = transcribe({ wav: WAV, lang: 'ta', env: {}, fetchImpl: async () => assert.fail('no request without a key') });
+  await assert.rejects(none, (err) => err.status === 400);
 });
 
 test('Sarvam voice: bulbul:v3, language_code, cached', async () => {

@@ -1,6 +1,6 @@
 // Voice in and out.
 // Voice in: the browser's own speech recognition (kn-IN, hi-IN, ta-IN, en-IN),
-// or Sarvam / Wispr Flow through the server when their keys are set.
+// or Sarvam through the server when its key is set.
 // Voice out: Sarvam's voice when its key is set, else the phone's own.
 // Voice activity detection (vad.js) ends each turn when the person stops.
 import { t } from '/i18n/ui.js';
@@ -19,7 +19,7 @@ export const setLevel = (l) => document.documentElement.style.setProperty('--lvl
 
 // One listening turn. The browser recognises the words; our VAD decides when
 // the person has finished (1.2 s of quiet) or never started (8 s of silence).
-// Cloud listening (Sarvam or Wispr Flow, chosen by the server's keys): record
+// Cloud listening (Sarvam, when the server has its key): record
 // one turn, send it as WAV, get the words back. Falls back to the phone's own
 // recogniser if the cloud call fails.
 export function listenCloud({ onInterim, onFinal, onEnd, onNoSpeech }) {

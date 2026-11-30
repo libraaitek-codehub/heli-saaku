@@ -35,7 +35,7 @@ if ('speechSynthesis' in window) speechSynthesis.getVoices();
 
 $('start').onclick = () => startConversation().catch((e) => toast(e.message));
 $('mic').onclick = () => micTap(false);
-// Off by default: many people dictate with their own tool (e.g. Wispr Flow)
+// Off by default: many people dictate with their own tool (a dictation app)
 // into the type box. The "Hands-free" switch turns the auto mic on.
 app.handsFree = saved.get('autoMic', false);
 paintHandsFree();

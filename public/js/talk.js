@@ -209,7 +209,7 @@ $('photo-input').addEventListener('change', async (e) => {
 });
 
 // Hands-free off: after each question the type box is ready, so dictation
-// tools such as Wispr Flow type straight into it (Enter sends). Laptops only:
+// tools type straight into it (Enter sends). Laptops only:
 // on phones focusing would pop up the keyboard over the conversation.
 function focusTypeBox() {
   if (app.simulating || !matchMedia('(pointer: fine)').matches) return;

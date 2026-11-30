@@ -18,7 +18,7 @@ A voice-first complaint assistant. Plain Node.js on the server, plain JavaScript
                                                     │ llm.js       AI: Claude / Gemini / Sarvam │
                                                     │ forms/       write-up + one file per form │
                                                     │ places · catalog · regions   domain data  │
-                                                    │ speech.js    Sarvam / Wispr speech        │
+                                                    │ speech.js    Sarvam speech                │
                                                     │ store.js     complaints, merging, events  │
                                                     │ i18n.js      what the assistant says      │
                                                     └───────────────────────────────────────────┘
@@ -34,7 +34,7 @@ A voice-first complaint assistant. Plain Node.js on the server, plain JavaScript
 | **Understanding** | `server/nlu.js` (rules), `server/llm.js` (AI) | Turn a sentence into facts: problem, place, since when, harm, yes/no. Rules work with no key; AI is optional |
 | **Domain data** | `catalog.js`, `places.js`, `regions.js`, `data/` | Problem types mapped to real Sahaaya categories; pilot wards and landmarks; regions and their government forms |
 | **Forms** | `server/form.js` → `server/forms/` (one file per portal) | Writes the description (never adds facts) and fills Sahaaya, Karnataka Praja Seva, CPGRAMS and eGov DIGIT forms, field by field |
-| **Speech** | `server/speech.js` (cloud), `public/vad.js`, `public/audio.js`, `public/js/voice.js` | Listening and speaking: the phone's own engines, or Sarvam / Wispr Flow by key; voice activity detection on the phone |
+| **Speech** | `server/speech.js` (cloud), `public/vad.js`, `public/audio.js`, `public/js/voice.js` | Listening and speaking: the phone's own engines, or Sarvam by key; voice activity detection on the phone |
 | **Storage** | `server/store.js` | Complaints in a JSON file, duplicate merging (same problem within 50 m), status history, events |
 | **Language** | `server/i18n.js` (assistant), `public/i18n/` (page) | Everything in English, ಕನ್ನಡ, हिन्दी, தமிழ் |
 | **Citizen UI** | `public/app.js` + `public/js/*` | `core` helpers · `voice` in/out · `talk` conversation · `review` editable form · `track` status · `personas` test voices |
@@ -44,7 +44,7 @@ A voice-first complaint assistant. Plain Node.js on the server, plain JavaScript
 ## One spoken sentence, end to end
 
 1. The phone records until the voice activity detector hears the person stop (`vad.js`).
-2. The words come from the phone's recogniser, or from Sarvam / Wispr through `POST /api/stt`.
+2. The words come from the phone's recogniser, or from Sarvam through `POST /api/stt`.
 3. `POST /api/session/:id/say` → `engine.step()`:
    1. **Danger check first**: keywords, every sentence, never skipped (`nlu.detectHazard`).
    2. AI-first mode only: the AI reads the sentence in context (`llm.readTurn`), checked against the citizen's own words.
@@ -58,7 +58,7 @@ A voice-first complaint assistant. Plain Node.js on the server, plain JavaScript
 - **Safety first.** The danger keywords run before anything else, even if the AI misses them.
 - **Nothing invented.** Every AI fact must quote the citizen's words (`llm.validate`, `validateTurn`). Numbers the citizen never said are rejected, and so is local text in the wrong script. The AI may not pick one of two similar landmarks by guessing.
 - **Rules win where they are exact.** Explicit problem words ("kachra") and numbers ("eradu vaara") come from the rules. Each rule here exists because a real test caught the AI getting it wrong.
-- **Always a fallback.** Wispr → Sarvam → the phone for speech; AI → rules for understanding; the app works with no keys at all.
+- **Always a fallback.** Sarvam → the phone for speech; AI → rules for understanding; the app works with no keys at all.
 - **Keys stay on the server**; audio is never logged or stored; phone numbers are masked outside the citizen's own view.
 - **Officers see only their own area.** Every officer route checks the sign-in and the complaint's ward (`auth.canSee`).
 
@@ -73,13 +73,13 @@ A voice-first complaint assistant. Plain Node.js on the server, plain JavaScript
 
 ## Tests
 
-`npm test` runs 55 tests with no network and no keys (AI and speech are faked where needed). They cover:
+`npm test` runs 65 tests with no network and no keys (AI and speech are faked where needed). They cover:
 - the Kannada, Tamil and Hindi flows;
 - the danger check;
 - duplicate merging and spoken and typed edits;
 - the portals' text rules;
 - regions (Punjab city, anywhere in India);
-- the speech engine choice and exact Sarvam / Wispr requests;
+- the speech engine choice and exact Sarvam requests;
 - voice activity detection;
 - AI-first mode, including regression tests for every AI mistake found in real runs;
 - officer sign-in: no access without it, a ward officer refused outside their ward, lockout after five wrong passwords.

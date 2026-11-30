@@ -6,7 +6,7 @@ node_modules/
 .DS_Store
 .claude/
 
-# Kept locally, not part of the app (the deck is uploaded on the submission form)
+# Kept locally, not part of the app
 deck/
 design/
 research/

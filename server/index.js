@@ -96,7 +96,7 @@ function start() {
     const sp = speechEngines();
     console.log(`AI form-filling: ${llmProvider() || 'off (no AI key, or LLM_PROVIDER=rules; rules are used)'}`);
     console.log(`Understanding: ${aiFirst() ? 'AI first, rules fill gaps' : 'rules first, AI helps'}`);
-    console.log(`Listening: ${sp.stt}${sp.sttFallback ? ` (then ${sp.sttFallback})` : ''} · Speaking: ${sp.tts}`);
+    console.log(`Listening: ${sp.stt} · Speaking: ${sp.tts}`);
   });
 
   // HTTPS for testing on a phone (the mic needs https): `npm run https`, or HTTPS=1.

@@ -6,7 +6,7 @@
 Status: planning (no code yet) · Date: 27 Nov 2026
 **Scope: a complete, production product used by real citizens and real ward officers, not a demo.** Simulated voice exists only as a testing tool and outage fallback.
 
-> **Two stages.** This plan is the full product. The **current prototype** is a working slice of it on a lighter stack: Node + plain HTML/JS, one Docker service on port 3000, no keys needed (see [TECH_NOTES.md §11](TECH_NOTES.md)). The Expo / Next.js / PostGIS stack in §12 is for the full product.
+> **Two stages.** This plan is the full product. The **current prototype** is a working slice of it on a lighter stack: Node + plain HTML/JS, one Docker service on port 3000, no keys needed (see [TECH_NOTES.md §10](TECH_NOTES.md)). The Expo / Next.js / PostGIS stack in §12 is for the full product.
 
 ---
 
@@ -558,21 +558,7 @@ Phone mic ─▶ our server (WebSocket relay) ─▶ Sarvam Saaras streaming
 
 ---
 
-### Plan B — Wispr Flow STT + Sarvam TTS (honours the original brief)
-
-| Piece | Provider |
-|---|---|
-| STT | **Wispr Flow API** (official REST + WebSocket API; API keys from the Wispr developer platform; 100+ languages; filler-word cleanup) |
-| TTS | Sarvam Bulbul (Wispr doesn't do speech output) |
-| Translation / LLM | Sarvam translate + Claude/Sarvam-M |
-
-- **Pros:** matches the pitch ("Wispr Flow handles the voice pipeline"); excellent cleanup of fillers and self-corrections; good for code-mixed dictation.
-- **Cons:** built for dictation, not conversation turn-taking. Its Indic accuracy versus Sarvam is unproven for street audio. We need to check whether it returns per-utterance language and confidence. The browser's MediaRecorder gives `.webm` audio, which may need converting. Two vendors.
-- **Use:** run A and B side by side during testing and pick per language based on measured accuracy.
-
----
-
-### Plan C — Bhashini (Government of India) for widest language coverage
+### Plan B — Bhashini (Government of India) for widest language coverage
 
 | Piece | Provider |
 |---|---|
@@ -584,7 +570,7 @@ Phone mic ─▶ our server (WebSocket relay) ─▶ Sarvam Saaras streaming
 
 ---
 
-### Plan D — On-device / browser only (offline-friendly, zero cost)
+### Plan C — On-device / browser only (offline-friendly, zero cost)
 
 | Piece | Provider |
 |---|---|
@@ -598,7 +584,7 @@ Phone mic ─▶ our server (WebSocket relay) ─▶ Sarvam Saaras streaming
 
 ---
 
-### Plan E — Simulated voice mode (testing tool and outage fallback)
+### Plan D — Simulated voice mode (testing tool and outage fallback)
 
 - A dropdown of the 3 personas; each turn "plays" a pre-recorded or TTS audio clip and injects the scripted transcript (with realistic confidence values, including a few low ones to show re-asking).
 - It runs the **real** state machine, hazard check, duplicate merge and dashboard updates; only the microphone is faked.
@@ -613,12 +599,12 @@ Phone mic ─▶ our server (WebSocket relay) ─▶ Sarvam Saaras streaming
                  ┌──────────── per-language routing table ─────────────┐
  Kannada, Hindi, │ STT: Sarvam Saaras v3 (stream)   TTS: Sarvam Bulbul │
  Tamil, Telugu…  │                                                     │
- (Sarvam TTS     │ A/B test: Wispr Flow STT for EN/KN code-mix         │
+ (Sarvam TTS     │                                                     │
   languages)     │                                                     │
  Other scheduled │ STT: Sarvam Saaras v3   TTS: Bhashini (if available)│
  languages       │                         else text + replay only     │
- Cloud down      │ Plan D (device STT/TTS) → then tap mode             │
- Tests/training  │ Plan E (simulated)                                  │
+ Cloud down      │ Plan C (device STT/TTS) → then tap mode             │
+ Tests/training  │ Plan D (simulated)                                  │
                  └─────────────────────────────────────────────────────┘
 ```
 
@@ -685,7 +671,7 @@ If any signal for a road name, cross/main number or complaint ID is below thresh
 | Website + officer dashboard + citizen PWA | **Next.js** (App Router) + Tailwind + Radix/shadcn | Server-rendered public pages, fast; the PWA for citizens |
 | Mobile app | **Expo (React Native)** | Native mic, push notifications, Android foreground service for the wake word, offline queue; one codebase for Android + iOS |
 | Shared UI | Tokens shared; components written twice (web + RN) or via **Tamagui / NativeWind** to share | |
-| Backend API | **Node (Fastify) + WebSocket** | Relays voice streams to Sarvam/Wispr; runs the engine |
+| Backend API | **Node (Fastify) + WebSocket** | Relays voice streams to Sarvam; runs the engine |
 | Database | **Postgres + PostGIS** (Supabase or Neon) | PostGIS does the 50m duplicate check and ward lookup in one query |
 | Session state | Redis (Upstash) | Live conversation state, resumable |
 | Files | S3-compatible (Supabase Storage / Cloudflare R2) | Audio + photos, signed URLs |
@@ -859,7 +845,7 @@ The goal is the complete product (everything in this plan), built in order so re
 
 ### Phase 1 — Core product (weeks 3–10)
 1. Conversation engine + hazard check + golden-conversation tests (text turns first)
-2. Voice layer: Sarvam STT/TTS (Plan A) + pre-generated prompt audio; Wispr Flow (Plan B) behind the same interface for A/B testing
+2. Voice layer: Sarvam STT/TTS (Plan A) + pre-generated prompt audio, behind one interface so providers can be compared
 3. Citizen screens C1–C8 on the PWA **and** the Expo Android app (push, offline queue)
 4. Phone verification (OTP), SMS, "Was it fixed?" loop, 7-day escalation job
 5. Officer Dashboard O1–O7 with realtime updates and status → voice updates
@@ -873,7 +859,7 @@ The goal is the complete product (everything in this plan), built in order so re
 - IVR phone line for feature phones (8 kHz audio path)
 - Assisted mode for **Saathi helpers** + kiosk mode with wake word
 - iOS app
-- More languages: Sarvam STT for all supported languages; Bhashini TTS where Sarvam has none (Plan C)
+- More languages: Sarvam STT for all supported languages; Bhashini TTS where Sarvam has none (Plan B)
 
 ### Phase 3 — Launch in 2 wards (3 months)
 - Soft launch with 50 invited users → full launch in both wards
@@ -893,7 +879,7 @@ The goal is the complete product (everything in this plan), built in order so re
 |---|---|
 | Engine unit tests | Every state transition, every cross-cutting rule (hazard in each state, 3 failures, 2 disputes, language drift, second issue, silence) |
 | Golden conversations | 30+ scripted dialogues per language (including the 3 personas) run through simulated mode in CI |
-| Voice accuracy | Record 50 real clips per language in real conditions (traffic, rain, auto engine running); measure word error rate per provider (Sarvam vs Wispr vs Bhashini); choose per language |
+| Voice accuracy | Record 50 real clips per language in real conditions (traffic, rain, auto engine running); measure word error rate per provider (Sarvam vs Bhashini); choose per language |
 | Usability | 5 users per persona type, observed, no help given; measure time to file and the drop-off point |
 | Device | Cheap Android (2 GB RAM), slow 3G throttling, Chrome + Samsung Internet + iOS Safari |
 | Accessibility | Screen reader pass, 200% font, colour-blind simulation |
@@ -918,7 +904,6 @@ The goal is the complete product (everything in this plan), built in order so re
 | Risk | Mitigation |
 |---|---|
 | Voice accuracy on noisy streets | Hold-to-speak, noise suppression, re-ask, tap fallback, measure per provider |
-| Wispr Flow is a dictation product, not built for conversation | Treat it as one option behind the interface; Sarvam is the primary |
 | TTS doesn't cover all 22 languages | Text + replay for those; Bhashini; pre-recorded human audio for key prompts |
 | No usable ward/landmark data | Build the gazetteer manually for 2 pilot wards (a few days of fieldwork + OSM) |
 | City grievance API unknown | Adapter + export; get the officials' process early |
@@ -935,20 +920,19 @@ The goal is the complete product (everything in this plan), built in order so re
 |---|---|---|---|
 | 1 | Scope | ✅ **Decided: complete product, not a demo** | — |
 | 2 | Mobile app tech | Expo (true native) / Capacitor | Expo (decided by scope) |
-| 3 | Primary voice | Plan A Sarvam / Plan B Wispr / both A/B | Sarvam primary, Wispr A/B tested per language |
+| 3 | Primary voice | Sarvam / Bhashini / both | Sarvam primary; Bhashini where Sarvam has no voice |
 | 4 | LLM | Claude / Sarvam-M / rule-based only | Claude Haiku 5.5 (or Sarvam-M if data must stay in India) + rule-based fallback |
 | 5 | Phone verification | OTP / no OTP | OTP once per device, then remembered |
 | 6 | Wake word | Skip / kiosk only / kiosk + Android app | Kiosk + optional Android hands-free (off by default) |
 | 7 | Maps | OSM / Ola Maps / MapmyIndia | Evaluate Ola Maps and MapmyIndia on Bengaluru landmarks; OSM as fallback |
 | 7b | City partner | Which department / officials will receive complaints? | Needed before Phase 1 ends; this decides whether complaints actually get fixed |
-| 8 | API keys available | Sarvam? Wispr Flow? Anthropic? Picovoice? | — tell me which you have |
+| 8 | API keys available | Sarvam? Anthropic? Picovoice? | — tell me which you have |
 | 9 | Deadline + demo format | — | — |
 
 ---
 
 ### Sources checked for voice providers (Nov 2026)
 - Sarvam AI docs: [models](https://docs.sarvam.ai/api-reference-docs/getting-started/models), [changelog](https://docs.sarvam.ai/api/changelog), [TTS product page](https://sarvam.ai/apis/text-to-speech)
-- Wispr Flow: [API docs](https://api-docs.wisprflow.ai/), [WebSocket API](https://api-docs.wisprflow.ai/websocket_api), [developers](https://wisprflow.ai/developers)
 - Bhashini: [WebSocket ASR API (community docs)](https://dibd-bhashini.gitbook.io/bhashini-apis/websocket-asr-api), [API examples](https://github.com/bhashini-ai/bhashini-api-examples)
 
 Language counts and model versions differ between pages of these docs. Re-check pricing, languages and confidence-score support before committing.

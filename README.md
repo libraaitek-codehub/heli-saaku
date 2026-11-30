@@ -45,7 +45,7 @@ Heli Saaku is a voice-first complaint assistant for Indian cities, piloted for B
 | Step | What happens |
 |---|---|
 | **0. About you** | First: your name and gender (asked together), and your father's or husband's name (all three required; gender options are the forms' own: male, female, other), then 60+? and ex-serviceman? (can skip), the mobile number if not given, and where you live ("same area" or your address, for CPGRAMS; can skip). If you start with the problem instead, it is taken first and these are asked after the photo. A danger report is never held up. |
-| **1. Say it** | By mic, by typing, or with Wispr Flow dictation. Mixed languages are fine. |
+| **1. Say it** | By mic or by typing. Mixed languages are fine. |
 | **2. Danger first** | "Live wire", "open manhole", "gas leak": *stay away, call 112*, filed **URGENT**. This runs on every sentence, before anything else. |
 | **2b. Where** | Say a landmark, tap *Use my location*, or **Pick on map**: it opens at your live location (a blue dot that follows you), the pin stays in the middle while you move the map under it, a search box finds any road, area or landmark, and the address under the pin updates as you move. The nearest known landmark and ward are matched. |
 | **3. Only what's missing** | It asks where (and *which* of two Ganesha temples), since when, and whether anyone was hurt. Never more than two questions at a time, and it skips what you already said. |
@@ -145,7 +145,6 @@ Copy `.env.example` to `.env`. **Every setting is optional.**
 | `SARVAM_API_KEY` | Sarvam speech (listening `saaras:v4`, speaking `bulbul:v3`) and Sarvam's LLM (`sarvam-105b`) | not set: phone's own voice, rules |
 | `SARVAM_SPEAKER` | Sarvam voice name, e.g. `shubh`, `priya`, `kavya` | `shubh` |
 | `SARVAM_LLM_MODEL` | Sarvam chat model | `sarvam-105b` |
-| `WISPR_API_KEY` | Wispr Flow speech-to-text (access needs approval from Wispr) | not set |
 | `ANTHROPIC_API_KEY` | Claude for understanding and writing the description | not set |
 | `GEMINI_API_KEY`, `GEMINI_MODEL` | Gemini for the same | not set; `gemini-3.8-flash` |
 | `LLM_PROVIDER` | Force `claude`, `gemini`, `sarvam`, or `rules` (AI off) | automatic |
@@ -165,14 +164,12 @@ Plain `node` reads `.env` itself; Docker Compose passes the same variables.
 |---|---|---|
 | none | the browser's own recogniser (Chrome: Google, Edge: Microsoft, Safari: Apple) | the phone's own voice |
 | `SARVAM_API_KEY` | Sarvam `saaras:v4`, code-mix mode, local place names as key terms | Sarvam `bulbul:v3` |
-| `WISPR_API_KEY` + `SARVAM_API_KEY` | Wispr Flow (Sarvam if Wispr fails) | Sarvam `bulbul:v3` |
-| `WISPR_API_KEY` only | Wispr Flow | the phone's own voice |
 
-If a cloud service fails, the app falls back (Wispr → Sarvam → phone) and the conversation carries on. Keys stay on the server; audio is never logged or stored.
+If Sarvam fails, the app falls back to the phone's own engine and the conversation carries on. Keys stay on the server; audio is never logged or stored.
 
 **The mic:**
 - A small mic button sits in the type bar. Voice activity detection on the phone ([public/vad.js](public/vad.js)) ends the turn about 1.2 s after you stop speaking.
-- **Hands-free** (the mic opening by itself after each question) is **off by default**, so dictation tools such as Wispr Flow can type into the box, which is focused after every question. The *Hands-free* switch turns it on. It then re-asks after 8 s of silence, and lets you interrupt the assistant.
+- **Hands-free** (the mic opening by itself after each question) is **off by default**, so dictation tools can type into the box, which is focused after every question. The *Hands-free* switch turns it on. It then re-asks after 8 s of silence, and lets you interrupt the assistant.
 
 **Understanding:**
 - **AI choice:** Claude, Gemini or Sarvam (in that order if several keys are set), or rules only.
@@ -281,7 +278,7 @@ server/          Node server (no framework)
   forms/           describe.js (written-out description) · fields.js (field shape, text rules)
                    sahaaya.js · ipgrs.js · cpgrams.js · digit.js (one per government form)
                    common.js (one form with every detail) · index.js (which forms per region) · edits.js (citizen's review form)
-  speech.js        Sarvam / Wispr speech     tls.js   local https certificate
+  speech.js        Sarvam speech             tls.js   local https certificate
   catalog.js · places.js · regions.js        problem types, landmarks, regions
   store.js         complaints, merging, events     i18n.js  what the assistant says
 public/          the browser side (plain JS modules, no build)
@@ -311,7 +308,7 @@ npm test
 - duplicate merging, and spoken and typed edits;
 - the portals' text rules;
 - regions;
-- speech engine choice and the exact Sarvam and Wispr requests;
+- speech engine choice and the exact Sarvam requests;
 - voice activity detection;
 - the AI checks, including a regression test for every AI mistake found in real runs;
 - consent for the mobile number;
@@ -321,7 +318,6 @@ npm test
 
 - **Landmark data covers only two pilot wards.** Elsewhere, the citizen's words and GPS are kept and the officer confirms the place.
 - **Voice quality depends on the engine.** The browser's own recogniser varies by phone; Sarvam is better for mixed Kannada-English.
-- **The Wispr Flow API** needs approval from Wispr, and hasn't been tested with a real key.
 - **No SMS sending yet.** Status updates reach the citizen in the app.
 - **The map** needs the internet (OpenStreetMap tiles); without it the list still works. Ward boundaries are not drawn yet.
 - **Some Karnataka Praja Seva dropdowns** (below *Department*) load only after a choice on the live site, so the officer confirms those.
@@ -334,7 +330,7 @@ npm test
 | [docs/PLAN.md](docs/PLAN.md) | Full product plan and roadmap |
 | [docs/FORMS.md](docs/FORMS.md) | The real government forms, field by field (checked live), and the Samadhan Didi test |
 | [docs/GOV_FIELDS.md](docs/GOV_FIELDS.md) | What each portal collects, and findings from 1.23M Sahaaya complaints |
-| [docs/TECH_NOTES.md](docs/TECH_NOTES.md) | Similar projects, API notes (Sarvam, Wispr) and technology choices |
+| [docs/TECH_NOTES.md](docs/TECH_NOTES.md) | Similar projects, API notes (Sarvam) and technology choices |
 
 - **Sahaaya complaint data:** [Vonter/bbmp-citizen-grievances](https://github.com/Vonter/bbmp-citizen-grievances), Open Database License (ODbL). Source: BBMP / Bengaluru Smart City Limited. The derived lists in `data/` are shared under the same licence.
 - **eGov DIGIT complaint types:** from [egovernments/egov-mdms-data](https://github.com/egovernments/egov-mdms-data) (reference data for Punjab).
